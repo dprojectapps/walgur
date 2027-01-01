@@ -1,8 +1,9 @@
-const CACHE_NAME = 'sim-kelas-v1';
+const CACHE_NAME = 'sim-kelas-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './icon.svg'
 ];
 
 // Install: simpan aset dasar ke cache
