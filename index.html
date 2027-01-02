@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#065f46" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="manifest" href="./manifest.json" />
+  <link id="dynamicManifestLink" rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23065f46'/%3E%3Ctext x='96' y='118' font-family='Arial,sans-serif' font-size='72' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ESIM%3C/text%3E%3C/svg%3E" />
-  <title>SIM Wali Kelas & B. Inggris - MI Islamiyah Subah</title>
+  <title>SIM Wali Kelas &amp; Multi-Mapel - MI Islamiyah Subah</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -54,7 +54,7 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .ui-card {
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(226, 232, 40, 0.9);
+      border: 1px solid rgba(203, 213, 225, 0.85);
       box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.07), 0 1px 3px -1px rgba(15, 23, 42, 0.04);
       transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
@@ -78,12 +78,8 @@
       top: 0;
       z-index: 10;
     }
-    .compact-table tbody tr {
-      transition: background-color 0.15s ease;
-    }
-    .compact-table tbody tr:hover {
-      background-color: #f1f5f9;
-    }
+    .compact-table tbody tr { transition: background-color 0.15s ease; }
+    .compact-table tbody tr:hover { background-color: #f1f5f9; }
     .sticky-col {
       position: sticky;
       left: 0;
@@ -96,18 +92,14 @@
       overscroll-behavior-x: contain;
     }
     @media (max-width: 639px) {
-      input, select, textarea {
-        font-size: 16px !important;
-      }
-      .compact-table th, .compact-table td {
-        padding: 0.65rem 0.65rem;
-      }
+      input, select, textarea { font-size: 16px !important; }
+      .compact-table th, .compact-table td { padding: 0.65rem 0.65rem; }
     }
     @media print {
-      header, nav, .no-print, button, .modal-backdrop { display: none !important; }
+      header, nav, footer, .no-print, button, .modal-backdrop { display: none !important; }
       body { background: #fff !important; padding-bottom: 0 !important; }
       main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-      .card-shadow { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+      .card-shadow, .ui-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
       .overflow-x-auto { overflow: visible !important; }
       .sticky-col { position: static !important; box-shadow: none !important; }
     }
@@ -131,9 +123,7 @@
       transition: color 0.15s ease, background-color 0.15s ease !important;
       transform: none !important;
     }
-    .bottom-nav-fixed .nav-btn:active {
-      transform: none !important;
-    }
+    .bottom-nav-fixed .nav-btn:active { transform: none !important; }
   </style>
 </head>
 <body class="pb-24 min-h-screen flex flex-col">
@@ -155,10 +145,14 @@
         </div>
         <div class="min-w-0">
           <h1 id="headerSchool" class="text-sm sm:text-[15px] font-bold tracking-tight text-slate-900 truncate">MI Islamiyah Subah</h1>
-          <p id="headerSub" class="text-[11px] font-medium text-slate-500 truncate">Wali Kelas V A &bull; Guru B. Inggris</p>
+          <p id="headerSub" class="text-[11px] font-medium text-slate-500 truncate">Wali Kelas V A &bull; Guru Bahasa Inggris</p>
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
+        <button id="installAppBtn" type="button" onclick="triggerInstallPWA()" title="Install Aplikasi PWA" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition active:scale-95">
+          <i data-lucide="download-cloud" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Install App</span>
+        </button>
         <button type="button" onclick="printPage()" title="Cetak / Export PDF" class="p-2.5 rounded-xl bg-slate-100 hover:bg-emerald-600 text-slate-600 hover:text-white border border-slate-200/80 hover:border-emerald-600 shadow-sm transition active:scale-95">
           <i data-lucide="printer" class="w-4 h-4"></i>
         </button>
@@ -176,7 +170,7 @@
 
   <!-- Bottom Navigation Bar -->
   <nav class="bottom-nav-fixed z-40 bg-white/95 backdrop-blur-xl border-t border-slate-200/80 shadow-[0_-8px_28px_-10px_rgba(15,23,42,0.12)] no-print">
-    <div class="w-full grid grid-cols-4 table-fixed h-[70px] px-2 sm:px-6">
+    <div class="w-full grid grid-cols-4 h-[70px] px-2 sm:px-6">
       <button type="button" onclick="switchTab('beranda')" data-nav="beranda" class="nav-btn w-full min-w-0 flex flex-col items-center justify-center gap-0.5 text-slate-400 shrink-0">
         <div class="nav-pill w-12 h-8 flex items-center justify-center rounded-2xl shrink-0"><i data-lucide="home" class="w-5 h-5 shrink-0"></i></div>
         <span class="text-[10px] font-semibold tracking-tight leading-none whitespace-nowrap">Beranda</span>
@@ -187,7 +181,7 @@
       </button>
       <button type="button" onclick="switchTab('inggris')" data-nav="inggris" class="nav-btn w-full min-w-0 flex flex-col items-center justify-center gap-0.5 text-slate-400 shrink-0">
         <div class="nav-pill w-12 h-8 flex items-center justify-center rounded-2xl shrink-0"><i data-lucide="book-open" class="w-5 h-5 shrink-0"></i></div>
-        <span class="text-[10px] font-semibold tracking-tight leading-none whitespace-nowrap">B. Inggris</span>
+        <span class="text-[10px] font-semibold tracking-tight leading-none whitespace-nowrap">Mapel</span>
       </button>
       <button type="button" onclick="switchTab('pengaturan')" data-nav="pengaturan" class="nav-btn w-full min-w-0 flex flex-col items-center justify-center gap-0.5 text-slate-400 shrink-0">
         <div class="nav-pill w-12 h-8 flex items-center justify-center rounded-2xl shrink-0"><i data-lucide="settings" class="w-5 h-5 shrink-0"></i></div>
@@ -201,7 +195,7 @@
     <div id="modalBox" class="bg-white w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col animate-[fadeIn_0.15s_ease-out]" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
       <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50/70">
         <h3 id="modalTitle" class="text-sm font-bold text-slate-800">Modal</h3>
-        <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500 transition">
+        <button type="button" onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-500 transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -212,12 +206,242 @@
   <!-- Hidden File Input for JSON Restore -->
   <input type="file" id="jsonFileInput" accept=".json" class="hidden" onchange="handleRestoreJSON(event)" />
 
+  <!-- Firebase Auth & Firestore (ESM) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const APP_ID = typeof __app_id !== 'undefined' ? __app_id : 'sim-mi-subah';
+    let fbAuth = null;
+    let fbDb = null;
+    let fbUser = null;
+    let fbConfigKey = '';
+
+    function getFirebaseConfig() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        }
+      } catch (e) {}
+      const raw = window.state?.data?.settings?.firebaseConfig || '';
+      if (!raw) return null;
+      try {
+        const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+      } catch (e) {}
+      return null;
+    }
+
+    function ensureFirebase() {
+      const cfg = getFirebaseConfig();
+      if (!cfg) return false;
+      const sig = `${cfg.apiKey}|${cfg.projectId}|${cfg.appId || ''}`;
+      if (!fbAuth || fbConfigKey !== sig) {
+        const app = initializeApp(cfg, 'sim_google_sync_' + sig.slice(0, 12));
+        fbAuth = getAuth(app);
+        fbDb = getFirestore(app);
+        fbConfigKey = sig;
+        onAuthStateChanged(fbAuth, (user) => {
+          fbUser = user || null;
+          window.googleSyncState = {
+            configured: true,
+            user: fbUser ? { uid: fbUser.uid, email: fbUser.email || '', name: fbUser.displayName || '' } : null
+          };
+          if (typeof window.onGoogleAuthChanged === 'function') {
+            window.onGoogleAuthChanged(window.googleSyncState);
+          }
+        });
+      }
+      return true;
+    }
+
+    function userDocRef(user) {
+      return doc(fbDb, 'artifacts', APP_ID, 'users', user.uid, 'sim_data', 'main');
+    }
+
+    window.initGoogleAuthSync = function () {
+      const ok = ensureFirebase();
+      window.googleSyncState = {
+        configured: ok,
+        user: fbUser ? { uid: fbUser.uid, email: fbUser.email || '', name: fbUser.displayName || '' } : null
+      };
+      return ok;
+    };
+
+    window.signInWithGoogleSync = async function () {
+      if (!ensureFirebase()) {
+        showToast('Isi Firebase Config dulu di Pengaturan!', true);
+        return;
+      }
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        showToast('Membuka Login Google...');
+        const cred = await signInWithPopup(fbAuth, provider);
+        fbUser = cred.user;
+        window.googleSyncState = {
+          configured: true,
+          user: { uid: fbUser.uid, email: fbUser.email || '', name: fbUser.displayName || '' }
+        };
+        showToast(`Masuk sebagai ${fbUser.email || 'Akun Google'}`);
+        if (typeof render === 'function') render();
+      } catch (err) {
+        if (err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment') {
+          await signInWithRedirect(fbAuth, provider);
+          return;
+        }
+        showToast('Login Google gagal: ' + (err?.message || 'Cek domain & Auth'), true);
+      }
+    };
+
+    window.signOutGoogleSync = async function () {
+      if (!fbAuth) return;
+      try {
+        await signOut(fbAuth);
+        fbUser = null;
+        window.googleSyncState = { configured: true, user: null };
+        showToast('Keluar dari akun Google');
+        if (typeof render === 'function') render();
+      } catch (err) {
+        showToast('Gagal keluar akun', true);
+      }
+    };
+
+    window.syncPushGoogleCloud = async function () {
+      if (!ensureFirebase()) return showToast('Isi Firebase Config dulu!', true);
+      if (!fbUser) return showToast('Klik Sign in with Google dulu!', true);
+      try {
+        showToast('Mengupload ke akun Google...');
+        if (typeof syncActiveSubjectMirror === 'function') syncActiveSubjectMirror(state.data);
+        const payload = JSON.parse(JSON.stringify(state.data));
+        delete payload.settings?.firebaseConfig;
+        await setDoc(userDocRef(fbUser), {
+          email: fbUser.email || '',
+          updatedAt: new Date().toISOString(),
+          data: payload
+        }, { merge: true });
+        const stamp = new Date().toLocaleString('id-ID');
+        state.data.settings.lastSyncAt = stamp;
+        state.data.settings.lastSyncEmail = fbUser.email || '';
+        saveData('Berhasil upload ke Cloud (' + (fbUser.email || 'Google') + ')');
+        if (typeof render === 'function') render();
+      } catch (err) {
+        showToast('Gagal upload ke Cloud: ' + (err?.message || 'Error'), true);
+      }
+    };
+
+    window.syncPullGoogleCloud = async function () {
+      if (!ensureFirebase()) return showToast('Isi Firebase Config dulu!', true);
+      if (!fbUser) return showToast('Klik Sign in with Google dulu!', true);
+      try {
+        showToast('Mengambil data akun Google...');
+        const snap = await getDoc(userDocRef(fbUser));
+        if (!snap.exists() || !snap.data()?.data) {
+          return showToast('Belum ada data tersimpan untuk email ini.', true);
+        }
+        const remote = snap.data().data;
+        const def = createDefaultData();
+        const merged = {
+          ...def,
+          ...remote,
+          settings: {
+            ...def.settings,
+            ...(remote.settings || {}),
+            firebaseConfig: state.data.settings.firebaseConfig || '',
+            gasUrl: state.data.settings.gasUrl || '',
+            lastSyncAt: new Date().toLocaleString('id-ID'),
+            lastSyncEmail: fbUser.email || ''
+          }
+        };
+        syncActiveSubjectMirror(merged);
+        state.data = migrateWaliStudentsWithEngClass(merged);
+        saveData('Berhasil download dari Cloud (' + (fbUser.email || 'Google') + ')');
+        if (typeof render === 'function') render();
+      } catch (err) {
+        showToast('Gagal download dari Cloud: ' + (err?.message || 'Error'), true);
+      }
+    };
+  </script>
+
   <script>
     const STORAGE_KEY = 'mi_islamiyah_subah_app_v1';
     const MONTHS = ['Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember', 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni'];
     const DEFAULT_ENG_CLASSES = ['3A', '3B', '4A', '4B', '5A', '5B', '6A', '6B'];
+    const DEFAULT_SUBJECT_NAMES = ['Bahasa Inggris', 'Matematika', 'IPAS', 'Bahasa Indonesia', 'SKI'];
+
+    let deferredInstallPrompt = null;
+    let pwaStatusText = 'Siap';
+    let dynamicManifestUrl = null;
+
+    function cloneEngClasses(base = DEFAULT_ENG_CLASSES) {
+      const obj = {};
+      base.forEach((k) => { obj[k] = []; });
+      return obj;
+    }
+
+    function createDefaultSubjects(seedEngClasses, seedAttendance, seedGrades, seedBabTitles, seedJournals, kkmEng = 70) {
+      const subjects = {};
+      DEFAULT_SUBJECT_NAMES.forEach((name, idx) => {
+        const id = idx === 0 ? 'sub_eng' : 'sub_' + name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+        subjects[id] = {
+          id,
+          name,
+          kkm: idx === 0 ? Number(kkmEng ?? 70) : 70,
+          classes: idx === 0 ? JSON.parse(JSON.stringify(seedEngClasses || {})) : cloneEngClasses(),
+          attendance: idx === 0 ? JSON.parse(JSON.stringify(seedAttendance || {})) : {},
+          grades: idx === 0 ? JSON.parse(JSON.stringify(seedGrades || {})) : {},
+          babTitles: idx === 0 ? JSON.parse(JSON.stringify(seedBabTitles || {})) : {},
+          journals: idx === 0 ? JSON.parse(JSON.stringify(seedJournals || {})) : {}
+        };
+      });
+      return subjects;
+    }
+
+    window.googleSyncState = { configured: false, user: null };
+    window.onGoogleAuthChanged = () => {
+      if (state?.activeTab === 'pengaturan' && typeof render === 'function') render();
+    };
+
+    function getActiveSubject(dataObj = state?.data) {
+      const subs = dataObj?.subjects || {};
+      const keys = Object.keys(subs);
+      if (!keys.length) return null;
+      const activeId = dataObj.activeSubjectId && subs[dataObj.activeSubjectId] ? dataObj.activeSubjectId : keys[0];
+      dataObj.activeSubjectId = activeId;
+      return subs[activeId];
+    }
+
+    function syncActiveSubjectMirror(dataObj = state?.data) {
+      if (!dataObj) return;
+      const sub = getActiveSubject(dataObj);
+      if (!sub) return;
+      dataObj.engClasses = sub.classes || {};
+      dataObj.engAttendance = sub.attendance || {};
+      dataObj.engGrades = sub.grades || {};
+      dataObj.engBabTitles = sub.babTitles || {};
+      dataObj.engJournals = sub.journals || {};
+      if (dataObj.settings && sub.kkm !== undefined) {
+        dataObj.settings.kkm = Number(sub.kkm ?? 70);
+      }
+    }
+
     function getEngClassList() {
-      const keys = Object.keys(state.data.engClasses || {});
+      const sub = getActiveSubject(state.data);
+      const source = sub?.classes || state.data.engClasses || {};
+      const keys = Object.keys(source);
       return keys.length ? keys : DEFAULT_ENG_CLASSES;
     }
 
@@ -227,6 +451,25 @@
     }
 
     function createDefaultData() {
+      const engClasses = {
+        '3A': [{ id: 'e3a1', nis: '001', name: 'Aditya Nugroho' }, { id: 'e3a2', nis: '002', name: 'Bila Safitri' }, { id: 'e3a3', nis: '003', name: 'Cahya Ramadhan' }],
+        '3B': [{ id: 'e3b1', nis: '001', name: 'Dina Mariana' }, { id: 'e3b2', nis: '002', name: 'Eko Saputra' }],
+        '4A': [{ id: 'e4a1', nis: '001', name: 'Farhan Hakim' }, { id: 'e4a2', nis: '002', name: 'Gita Puspita' }],
+        '4B': [{ id: 'e4b1', nis: '001', name: 'Hendra Wijaya' }, { id: 'e4b2', nis: '002', name: 'Intan Permata' }],
+        '5A': [{ id: 'e5a1', nis: '001', name: 'Ahmad Fauzi' }, { id: 'e5a2', nis: '002', name: 'Aisyah Putri Rahma' }, { id: 'e5a3', nis: '003', name: 'Bagas Pratama' }, { id: 'e5a4', nis: '004', name: 'Citra Kirana Dewi' }],
+        '5B': [{ id: 'e5b1', nis: '001', name: 'Joko Susilo' }, { id: 'e5b2', nis: '002', name: 'Kirana Larasati' }],
+        '6A': [{ id: 'e6a1', nis: '001', name: 'Lukman Hakim' }, { id: 'e6a2', nis: '002', name: 'Maya Sari' }],
+        '6B': [{ id: 'e6b1', nis: '001', name: 'Naufal Rizky' }, { id: 'e6b2', nis: '002', name: 'Olivia Putri' }]
+      };
+      const engGrades = {
+        '5A': {
+          e5a1: { t1: 85, t2: 88, b1: 82, asas: 88 },
+          e5a2: { t1: 92, t2: 90, b1: 94, asas: 94 },
+          e5a3: { t1: 78, t2: 75, b1: 80, asas: 80 },
+          e5a4: { t1: 88, t2: 86, b1: 90, asas: 90 }
+        }
+      };
+      const subjects = createDefaultSubjects(engClasses, {}, engGrades, {}, {}, 70);
       return {
         settings: {
           teacherName: 'Dodit Adi Cahyono, S.Pd.',
@@ -239,7 +482,9 @@
           kkm: 70,
           activeMonth: MONTHS[getDefaultMonthIndex()] || 'Juli',
           gasUrl: '',
-          lastSyncAt: ''
+          firebaseConfig: '',
+          lastSyncAt: '',
+          lastSyncEmail: ''
         },
         waliStudents: [
           { id: 'w1', nis: '001', name: 'Ahmad Fauzi', infaqNominal: 25000, infaq: { Juli: { paid: true, amount: 25000, date: '2026-07-10' }, Agustus: { paid: true, amount: 25000, date: '2026-08-08' } }, lks1: { status: 'Lunas', paid: 132000, date: '2026-07-15' }, lks2: { status: 'Belum', paid: 0, date: '' } },
@@ -249,29 +494,162 @@
           { id: 'w5', nis: '005', name: 'Daffa Alfarizi', infaqNominal: 25000, infaq: {}, lks1: { status: 'Belum', paid: 0, date: '' }, lks2: { status: 'Belum', paid: 0, date: '' } },
           { id: 'w6', nis: '006', name: 'Fathiya Nur Aziza', infaqNominal: 25000, infaq: { Juli: { paid: true, amount: 25000, date: '2026-07-11' } }, lks1: { status: 'Lunas', paid: 132000, date: '2026-07-20' }, lks2: { status: 'Belum', paid: 0, date: '' } }
         ],
-        engClasses: {
-          '3A': [{ id: 'e3a1', nis: '001', name: 'Aditya Nugroho' }, { id: 'e3a2', nis: '002', name: 'Bila Safitri' }, { id: 'e3a3', nis: '003', name: 'Cahya Ramadhan' }],
-          '3B': [{ id: 'e3b1', nis: '001', name: 'Dina Mariana' }, { id: 'e3b2', nis: '002', name: 'Eko Saputra' }],
-          '4A': [{ id: 'e4a1', nis: '001', name: 'Farhan Hakim' }, { id: 'e4a2', nis: '002', name: 'Gita Puspita' }],
-          '4B': [{ id: 'e4b1', nis: '001', name: 'Hendra Wijaya' }, { id: 'e4b2', nis: '002', name: 'Intan Permata' }],
-          '5A': [{ id: 'e5a1', nis: '001', name: 'Ahmad Fauzi' }, { id: 'e5a2', nis: '002', name: 'Aisyah Putri Rahma' }, { id: 'e5a3', nis: '003', name: 'Bagas Pratama' }, { id: 'e5a4', nis: '004', name: 'Citra Kirana Dewi' }],
-          '5B': [{ id: 'e5b1', nis: '001', name: 'Joko Susilo' }, { id: 'e5b2', nis: '002', name: 'Kirana Larasati' }],
-          '6A': [{ id: 'e6a1', nis: '001', name: 'Lukman Hakim' }, { id: 'e6a2', nis: '002', name: 'Maya Sari' }],
-          '6B': [{ id: 'e6b1', nis: '001', name: 'Naufal Rizky' }, { id: 'e6b2', nis: '002', name: 'Olivia Putri' }]
-        },
+        activeSubjectId: 'sub_eng',
+        subjects,
+        engClasses,
         engAttendance: {},
-        engGrades: {
-          '5A': {
-            'e5a1': { t1: 85, t2: 88, b1: 82, asas: 88 },
-            'e5a2': { t1: 92, t2: 90, b1: 94, asas: 94 },
-            'e5a3': { t1: 78, t2: 75, b1: 80, asas: 80 },
-            'e5a4': { t1: 88, t2: 86, b1: 90, asas: 90 }
-          }
-        },
+        engGrades,
         engBabTitles: {},
         engJournals: {},
         treasurerDeposits: []
       };
+    }
+
+    function normalizeClassToken(str) {
+      const raw = String(str || '').toUpperCase().replace(/^KELAS\s+/i, '').trim();
+      const romanMap = { I: '1', II: '2', III: '3', IV: '4', V: '5', VI: '6' };
+      const parts = raw.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2 && romanMap[parts[0]]) {
+        return romanMap[parts[0]] + parts.slice(1).join('');
+      }
+      return raw.replace(/[^A-Z0-9]/g, '');
+    }
+
+    function resolveWaliClassKey(dataObj = state?.data) {
+      const waliLabel = dataObj?.settings?.waliClass || '';
+      const target = normalizeClassToken(waliLabel);
+      const refClasses = dataObj?.subjects?.sub_eng?.classes || dataObj?.engClasses || {};
+      const keys = Object.keys(refClasses);
+      if (!keys.length) return '';
+      const exact = keys.find((k) => normalizeClassToken(k) === target);
+      if (exact) return exact;
+      const partial = keys.find((k) => normalizeClassToken(k).includes(target) || target.includes(normalizeClassToken(k)));
+      return partial || keys[0];
+    }
+
+    function migrateWaliStudentsWithEngClass(dataObj) {
+      const refClasses = dataObj?.subjects?.sub_eng?.classes || dataObj?.engClasses || {};
+      const classKey = resolveWaliClassKey(dataObj);
+      const classStudents = Array.isArray(refClasses[classKey]) ? refClasses[classKey] : [];
+      const existingWali = Array.isArray(dataObj.waliStudents) ? dataObj.waliStudents : [];
+      if (!classStudents.length) return dataObj;
+
+      const usedIds = new Set();
+      const usedArchiveKeys = new Set();
+      const stripArchiveSuffix = (name) => String(name || '').replace(/(\s*\(Arsip Bayar\))+$/i, '').trim();
+      const isArchiveEntry = (name) => /\(Arsip Bayar\)/i.test(String(name || ''));
+
+      const merged = classStudents.map((cs, idx) => {
+        const normName = stripArchiveSuffix(cs.name).toLowerCase();
+        const matched = existingWali.find((w) => !usedIds.has(w.id) && !isArchiveEntry(w.name) && (
+          (cs.nis && w.nis && String(cs.nis).trim() === String(w.nis).trim()) ||
+          stripArchiveSuffix(w.name).toLowerCase() === normName
+        ));
+        if (matched) usedIds.add(matched.id);
+        return {
+          id: matched?.id || cs.id || ('w_' + classKey + '_' + idx),
+          nis: cs.nis || matched?.nis || String(idx + 1).padStart(3, '0'),
+          name: cs.name,
+          infaqNominal: matched?.infaqNominal ?? dataObj.settings.infaqDefault ?? 25000,
+          lks1Nominal: matched?.lks1Nominal,
+          lks2Nominal: matched?.lks2Nominal,
+          infaq: matched?.infaq || {},
+          lks1: matched?.lks1 || { status: 'Belum', paid: 0, date: '' },
+          lks2: matched?.lks2 || { status: 'Belum', paid: 0, date: '' }
+        };
+      });
+
+      const leftovers = existingWali
+        .filter((w) => !usedIds.has(w.id) && !isArchiveEntry(w.name) && (
+          (w.infaq && Object.keys(w.infaq).length > 0) ||
+          (w.lks1 && Number(w.lks1.paid || 0) > 0) ||
+          (w.lks2 && Number(w.lks2.paid || 0) > 0)
+        ))
+        .map((w) => {
+          const cleanName = stripArchiveSuffix(w.name);
+          const archiveKey = `${String(w.nis || '').trim().toLowerCase()}|${cleanName.toLowerCase()}`;
+          if (usedArchiveKeys.has(archiveKey)) return null;
+          usedArchiveKeys.add(archiveKey);
+          return { ...w, name: `${cleanName} (Arsip Bayar)` };
+        })
+        .filter(Boolean);
+
+      dataObj.waliStudents = [...merged, ...leftovers];
+      return dataObj;
+    }
+
+    function getWaliStudents() {
+      migrateWaliStudentsWithEngClass(state.data);
+      return state.data.waliStudents || [];
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultData();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultData();
+        const settings = { ...def.settings, ...(parsed.settings || {}) };
+        let subjects = parsed.subjects && typeof parsed.subjects === 'object' ? { ...parsed.subjects } : null;
+
+        if (!subjects || !Object.keys(subjects).length) {
+          subjects = createDefaultSubjects(
+            parsed.engClasses || def.engClasses,
+            parsed.engAttendance || {},
+            parsed.engGrades || def.engGrades,
+            parsed.engBabTitles || {},
+            parsed.engJournals || {},
+            settings.kkm ?? 70
+          );
+        } else {
+          if (!subjects.sub_eng && parsed.engClasses) {
+            subjects.sub_eng = {
+              id: 'sub_eng',
+              name: 'Bahasa Inggris',
+              kkm: Number(settings.kkm ?? 70),
+              classes: parsed.engClasses || {},
+              attendance: parsed.engAttendance || {},
+              grades: parsed.engGrades || {},
+              babTitles: parsed.engBabTitles || {},
+              journals: parsed.engJournals || {}
+            };
+          }
+          Object.keys(subjects).forEach((id) => {
+            const sObj = subjects[id] || {};
+            subjects[id] = {
+              id,
+              name: sObj.name || 'Mata Pelajaran',
+              kkm: Number(sObj.kkm ?? settings.kkm ?? 70),
+              classes: sObj.classes || {},
+              attendance: sObj.attendance || {},
+              grades: sObj.grades || {},
+              babTitles: sObj.babTitles || {},
+              journals: sObj.journals || {}
+            };
+          });
+        }
+
+        const activeSubjectId = parsed.activeSubjectId && subjects[parsed.activeSubjectId]
+          ? parsed.activeSubjectId
+          : (subjects.sub_eng ? 'sub_eng' : Object.keys(subjects)[0]);
+
+        const merged = {
+          settings,
+          waliStudents: Array.isArray(parsed.waliStudents) ? parsed.waliStudents : def.waliStudents,
+          activeSubjectId,
+          subjects,
+          engClasses: subjects[activeSubjectId]?.classes || def.engClasses,
+          engAttendance: subjects[activeSubjectId]?.attendance || {},
+          engGrades: subjects[activeSubjectId]?.grades || {},
+          engBabTitles: subjects[activeSubjectId]?.babTitles || {},
+          engJournals: subjects[activeSubjectId]?.journals || {},
+          treasurerDeposits: Array.isArray(parsed.treasurerDeposits) ? parsed.treasurerDeposits : []
+        };
+        syncActiveSubjectMirror(merged);
+        return migrateWaliStudentsWithEngClass(merged);
+      } catch (e) {
+        return createDefaultData();
+      }
     }
 
     let state = {
@@ -288,37 +666,16 @@
       selectedDate: new Date().toISOString().split('T')[0],
       data: loadData()
     };
+    window.state = state;
     state.selectedInfaqMonth = state.data.settings.activeMonth || 'Juli';
-
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultData();
-        const parsed = JSON.parse(raw);
-        const def = createDefaultData();
-        return {
-          settings: { ...def.settings, ...(parsed.settings || {}) },
-          waliStudents: Array.isArray(parsed.waliStudents) ? parsed.waliStudents : def.waliStudents,
-          engClasses: { ...def.engClasses, ...(parsed.engClasses || {}) },
-          engAttendance: parsed.engAttendance || {},
-          engGrades: parsed.engGrades || {},
-          engBabTitles: parsed.engBabTitles || {},
-          engJournals: parsed.engJournals || {},
-          treasurerDeposits: Array.isArray(parsed.treasurerDeposits) ? parsed.treasurerDeposits : []
-        };
-      } catch (e) {
-        console.error('Failed to load localStorage:', e);
-        return createDefaultData();
-      }
-    }
 
     function saveData(msg = null) {
       try {
+        syncActiveSubjectMirror(state.data);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
         updateHeader();
         if (msg) showToast(msg);
       } catch (e) {
-        console.error('Save error:', e);
         showToast('Gagal menyimpan data!', true);
       }
     }
@@ -389,8 +746,90 @@
 
     function updateHeader() {
       const s = state.data.settings;
+      const activeSub = getActiveSubject(state.data);
+      const subLabel = activeSub ? `Guru ${activeSub.name}` : 'Guru Mapel';
       document.getElementById('headerSchool').textContent = s.schoolName;
-      document.getElementById('headerSub').textContent = `Wali ${s.waliClass} • Guru B. Inggris • ${s.academicYear}`;
+      document.getElementById('headerSub').textContent = `Wali ${s.waliClass} • ${subLabel} • ${s.academicYear}`;
+    }
+
+    function updateInstallButtonUI() {
+      const btn = document.getElementById('installAppBtn');
+      if (!btn) return;
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (isStandalone) {
+        pwaStatusText = 'Terinstal';
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
+      } else if (deferredInstallPrompt) {
+        pwaStatusText = 'Siap';
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+      } else {
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
+      }
+    }
+
+    async function triggerInstallPWA() {
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice.catch(() => null);
+        deferredInstallPrompt = null;
+        updateInstallButtonUI();
+        if (choice?.outcome === 'accepted') showToast('Aplikasi sedang diinstal...');
+        return;
+      }
+      if (isIOS) {
+        openModal('Install iPhone / iPad', `<div class="space-y-2 text-xs text-slate-600"><p>1. Ketuk <b>Share</b> di Safari.</p><p>2. Pilih <b>Add to Home Screen</b>.</p></div>`);
+      } else {
+        openModal('Install PWA', `<div class="space-y-2 text-xs text-slate-600"><p>Buka menu browser (<b>⋮</b>) &rarr; <b>Install app</b> / <b>Add to Home screen</b>.</p></div>`);
+      }
+    }
+
+    function initDynamicManifest() {
+      try {
+        const s = state?.data?.settings || {};
+        const svg192 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23065f46'/%3E%3Ctext x='96' y='118' font-family='Arial,sans-serif' font-size='72' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ESIM%3C/text%3E%3C/svg%3E";
+        const svg512 = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='100' fill='%23065f46'/%3E%3Ctext x='256' y='310' font-family='Arial,sans-serif' font-size='180' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3ESIM%3C/text%3E%3C/svg%3E";
+        const manifestObj = {
+          name: `SIM Wali Kelas & Multi-Mapel - ${s.schoolName || 'MI Islamiyah Subah'}`,
+          short_name: 'SIM Kelas',
+          start_url: './',
+          scope: './',
+          display: 'standalone',
+          background_color: '#f4f6f8',
+          theme_color: '#065f46',
+          orientation: 'portrait',
+          icons: [
+            { src: svg192, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: svg512, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        if (dynamicManifestUrl) URL.revokeObjectURL(dynamicManifestUrl);
+        dynamicManifestUrl = URL.createObjectURL(blob);
+        const link = document.getElementById('dynamicManifestLink');
+        if (link) link.href = dynamicManifestUrl;
+      } catch (e) {}
+    }
+
+    function copyHtmlSource() {
+      try {
+        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const ta = document.createElement('textarea');
+        ta.value = html;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(ok ? 'Kode HTML berhasil disalin' : 'Gagal menyalin kode HTML', !ok);
+      } catch (e) {
+        showToast('Gagal menyalin kode HTML', true);
+      }
     }
 
     function updateBottomNav() {
@@ -418,6 +857,7 @@
     function render() {
       updateHeader();
       updateBottomNav();
+      updateInstallButtonUI();
       const container = document.getElementById('appContent');
       if (state.activeTab === 'beranda') container.innerHTML = renderBeranda();
       else if (state.activeTab === 'wali') container.innerHTML = renderWali();
@@ -428,7 +868,7 @@
 
     function renderBeranda() {
       const s = state.data.settings;
-      const students = state.data.waliStudents || [];
+      const students = getWaliStudents();
       const totalSiswa = students.length;
       const activeMonth = state.selectedInfaqMonth || s.activeMonth || 'Juli';
       let infaqBulanTarget = 0, infaqBulanTotal = 0, infaqBulanLunas = 0;
@@ -446,6 +886,7 @@
       const lks2Lunas = students.filter(st => st.lks2?.status === 'Lunas').length;
       const pctLks1 = totalSiswa ? Math.round((lks1Lunas / totalSiswa) * 100) : 0;
       const pctLks2 = totalSiswa ? Math.round((lks2Lunas / totalSiswa) * 100) : 0;
+      const activeSub = getActiveSubject(state.data);
       const engClassList = getEngClassList();
       let totalEngStudents = 0;
       engClassList.forEach(c => { totalEngStudents += (state.data.engClasses[c] || []).length; });
@@ -479,71 +920,48 @@
               <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm flex items-center justify-center"><i data-lucide="wallet" class="w-3.5 h-3.5"></i></span>
               Ringkasan Wali ${esc(s.waliClass)}
             </h3>
-            <button onclick="state.activeTab='wali'; state.waliSubTab='infaq'; render();" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full flex items-center gap-0.5 transition">Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="state.activeTab='wali'; state.waliSubTab='infaq'; render();" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-full flex items-center gap-0.5 transition">Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></button>
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="ui-card rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-semibold text-slate-500">Total Siswa</span>
-                <span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span>
-              </div>
+              <div class="flex items-center justify-between mb-2"><span class="text-[11px] font-semibold text-slate-500">Total Siswa</span><span class="w-8 h-8 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4"></i></span></div>
               <p class="text-2xl font-bold tracking-tight text-slate-900">${totalSiswa} <span class="text-xs font-medium text-slate-400">anak</span></p>
               <p class="text-[10px] font-medium text-slate-400 mt-1">Aktif di ${esc(s.waliClass)}</p>
             </div>
             <div class="ui-card rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-semibold text-slate-500 truncate">Infaq ${esc(activeMonth)}</span>
-                <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i data-lucide="banknote" class="w-4 h-4"></i></span>
-              </div>
+              <div class="flex items-center justify-between mb-2"><span class="text-[11px] font-semibold text-slate-500 truncate">Infaq ${esc(activeMonth)}</span><span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i data-lucide="banknote" class="w-4 h-4"></i></span></div>
               <p class="text-lg sm:text-xl font-bold tracking-tight text-emerald-600 truncate">${rp(infaqBulanTotal)}</p>
               <p class="text-[10px] font-medium text-slate-400 mt-1">${infaqBulanLunas}/${totalSiswa} lunas &bull; Sisa ${rp(infaqBulanSisa)}</p>
             </div>
             <div class="ui-card rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-semibold text-slate-600">LKS Smt 1</span>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">${pctLks1}%</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-2">
-                <div class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-500" style="width:${pctLks1}%"></div>
-              </div>
+              <div class="flex items-center justify-between mb-2"><span class="text-[11px] font-semibold text-slate-600">LKS Smt 1</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">${pctLks1}%</span></div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-2"><div class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-500" style="width:${pctLks1}%"></div></div>
               <p class="text-[10px] font-medium text-slate-400 mt-2">${lks1Lunas}/${totalSiswa} siswa lunas</p>
             </div>
             <div class="ui-card rounded-2xl p-4">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-semibold text-slate-600">LKS Smt 2</span>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">${pctLks2}%</span>
-              </div>
-              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-2">
-                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width:${pctLks2}%"></div>
-              </div>
+              <div class="flex items-center justify-between mb-2"><span class="text-[11px] font-semibold text-slate-600">LKS Smt 2</span><span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100">${pctLks2}%</span></div>
+              <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-2"><div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all duration-500" style="width:${pctLks2}%"></div></div>
               <p class="text-[10px] font-medium text-slate-400 mt-2">${lks2Lunas}/${totalSiswa} siswa lunas</p>
             </div>
           </div>
 
           <div class="flex items-center justify-between pt-2 px-0.5">
-            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
-              <span class="w-7 h-7 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white shadow-sm flex items-center justify-center"><i data-lucide="book-open" class="w-3.5 h-3.5"></i></span>
-              Guru Bahasa Inggris
-            </h3>
-            <span class="text-[11px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200/80">${engClassList.length} Kelas &bull; ${totalEngStudents} siswa</span>
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2"><span class="w-7 h-7 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white shadow-sm flex items-center justify-center"><i data-lucide="book-open" class="w-3.5 h-3.5"></i></span>Guru Mapel &bull; ${esc(activeSub?.name || 'Bahasa Inggris')}</h3>
+            <span class="text-[11px] font-semibold text-slate-500 bg-white px-2.5 py-1 rounded-full border border-slate-200/80">${Object.keys(state.data.subjects || {}).length} Mapel &bull; ${engClassList.length} Kelas &bull; ${totalEngStudents} siswa</span>
           </div>
 
           <div class="ui-card rounded-2xl p-4 space-y-3.5">
             <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
               ${engClassList.map(c => `
-                <button onclick="state.activeTab='inggris'; state.selectedEngClass='${esc(c)}'; render();" class="py-2.5 px-1 rounded-xl bg-slate-50 hover:bg-emerald-600 border border-slate-200/80 hover:border-emerald-600 text-slate-800 hover:text-white text-xs font-bold transition active:scale-95 group shadow-sm">
+                <button type="button" onclick="state.activeTab='inggris'; state.selectedEngClass='${esc(c)}'; render();" class="py-2.5 px-1 rounded-xl bg-slate-50 hover:bg-emerald-600 border border-slate-200/80 hover:border-emerald-600 text-slate-800 hover:text-white text-xs font-bold transition active:scale-95 group shadow-sm">
                   ${esc(c)} <span class="block text-[9px] font-medium text-slate-400 group-hover:text-emerald-100 mt-0.5">${(state.data.engClasses[c]||[]).length} siswa</span>
                 </button>
               `).join('')}
             </div>
             <div class="grid grid-cols-2 gap-2.5 pt-2.5 border-t border-slate-100">
-              <button onclick="state.activeTab='inggris'; state.engSubTab='absen'; render();" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xs font-semibold shadow-md shadow-teal-600/20 transition active:scale-95">
-                <i data-lucide="calendar-check" class="w-4 h-4"></i> Input Absensi
-              </button>
-              <button onclick="state.activeTab='inggris'; state.engSubTab='nilai'; render();" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-slate-800 to-slate-700 hover:from-slate-900 hover:to-slate-800 text-white text-xs font-semibold shadow-md shadow-slate-800/15 transition active:scale-95">
-                <i data-lucide="clipboard-list" class="w-4 h-4"></i> Input Nilai
-              </button>
+              <button type="button" onclick="state.activeTab='inggris'; state.engSubTab='absen'; render();" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white text-xs font-semibold shadow-md shadow-teal-600/20 transition active:scale-95"><i data-lucide="calendar-check" class="w-4 h-4"></i> Input Absensi</button>
+              <button type="button" onclick="state.activeTab='inggris'; state.engSubTab='nilai'; render();" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-slate-800 to-slate-700 hover:from-slate-900 hover:to-slate-800 text-white text-xs font-semibold shadow-md shadow-slate-800/15 transition active:scale-95"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Input Nilai</button>
             </div>
           </div>
         </div>
@@ -560,22 +978,7 @@
       closeModal();
       const toast = document.getElementById('toast');
       if (toast) toast.classList.add('hidden');
-      try {
-        window.print();
-      } catch (e) {
-        try {
-          const printContent = document.getElementById('appContent')?.innerHTML || '';
-          const win = window.open('', '_blank', 'width=800,height=600');
-          if (!win) {
-            showToast('Cetak diblokir oleh preview. Simpan file .html lalu buka di Chrome/Safari.', true);
-            return;
-          }
-          win.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Cetak</title><script src="https://cdn.tailwindcss.com"><\/script><style>body{font-family:Inter,sans-serif;padding:24px;} .no-print,button{display:none!important;} table{width:100%;border-collapse:collapse;} th,td{border:1px solid #cbd5e1;padding:6px 8px;font-size:12px;} @media print{body{padding:0;}}</style></head><body>${printContent}<script>window.onload=function(){window.print();};<\/script></body></html>`);
-          win.document.close();
-        } catch (err) {
-          showToast('Fitur cetak diblokir oleh preview. Buka file .html langsung di browser.', true);
-        }
-      }
+      try { window.print(); } catch (e) { showToast('Fitur cetak diblokir oleh preview.', true); }
     }
 
     function renderWali() {
@@ -593,11 +996,7 @@
       return `
         <div class="space-y-3">
           <div class="bg-slate-200/70 p-1 rounded-xl grid grid-cols-4 gap-1 no-print">
-            ${subTabs.map(t => `
-              <button onclick="state.waliSubTab='${t.id}'; render();" class="flex items-center justify-center gap-1 py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold transition ${state.waliSubTab === t.id ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}">
-                <i data-lucide="${t.icon}" class="w-3.5 h-3.5 shrink-0"></i> <span class="truncate">${t.label}</span>
-              </button>
-            `).join('')}
+            ${subTabs.map(t => `<button type="button" onclick="state.waliSubTab='${t.id}'; render();" class="flex items-center justify-center gap-1 py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold transition ${state.waliSubTab === t.id ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}"><i data-lucide="${t.icon}" class="w-3.5 h-3.5 shrink-0"></i> <span class="truncate">${t.label}</span></button>`).join('')}
           </div>
           ${body}
         </div>
@@ -605,259 +1004,62 @@
     }
 
     function renderWaliInfaq() {
-      const students = state.data.waliStudents || [];
+      const students = getWaliStudents();
       const month = state.selectedInfaqMonth || state.data.settings.activeMonth || 'Juli';
       const isMatrix = state.infaqView === 'matrix';
-
       let target = 0, collected = 0, paidCount = 0;
       students.forEach(st => {
         const nom = getStudentInfaqNominal(st);
         target += nom;
         const rec = st.infaq?.[month];
-        if (rec && rec.paid) {
-          collected += Number(rec.amount || nom);
-          paidCount++;
-        }
+        if (rec && rec.paid) { collected += Number(rec.amount || nom); paidCount++; }
       });
       const sisa = Math.max(0, target - collected);
-
       const toolbar = `
         <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm no-print">
           <div class="flex items-center bg-slate-100 p-0.5 rounded-lg">
             <button type="button" onclick="state.infaqView='single'; render();" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition ${!isMatrix ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-500'}">Per Bulan</button>
             <button type="button" onclick="state.infaqView='matrix'; render();" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition ${isMatrix ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-500'}">Matriks 1 Thn</button>
           </div>
-          ${!isMatrix ? `
-            <select onchange="state.selectedInfaqMonth=this.value; render();" class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 text-xs font-bold text-emerald-800 focus:outline-none">
-              ${MONTHS.map(m => `<option value="${m}" ${m === month ? 'selected' : ''}>${m}</option>`).join('')}
-            </select>
-          ` : `<span class="text-[11px] font-medium text-slate-500 pr-1">Juli – Juni</span>`}
+          ${!isMatrix ? `<select onchange="state.selectedInfaqMonth=this.value; render();" class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 text-xs font-bold text-emerald-800 focus:outline-none">${MONTHS.map(m => `<option value="${m}" ${m === month ? 'selected' : ''}>${m}</option>`).join('')}</select>` : `<span class="text-[11px] font-medium text-slate-500 pr-1">Juli – Juni</span>`}
         </div>
       `;
-
       if (isMatrix) {
-        return `
-          ${toolbar}
-          <div class="ui-card rounded-2xl overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full compact-table text-left">
-                <thead>
-                  <tr class="border-b border-slate-200">
-                    <th class="sticky-col">Nama Siswa</th>
-                    ${MONTHS.map(m => `<th class="text-center">${m.slice(0, 3)}</th>`).join('')}
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${students.length === 0 ? `<tr><td colspan="${MONTHS.length + 1}" class="text-center py-6 text-slate-400">Belum ada data siswa.</td></tr>` : students.map(st => `
-                    <tr class="hover:bg-slate-50">
-                      <td class="sticky-col font-medium text-slate-800 max-w-[130px] truncate">${esc(st.name)}</td>
-                      ${MONTHS.map(m => {
-                        const rec = st.infaq?.[m];
-                        const paid = !!rec?.paid;
-                        const dParts = (rec?.date || '').split('-');
-                        const shortDate = dParts.length === 3 ? `${dParts[2]}/${dParts[1]}` : '';
-                        return `<td class="text-center align-middle py-1.5">
-                          <button type="button" onclick="openInfaqQuickEdit('${st.id}', '${m}')" title="${paid ? `Lunas: ${esc(shortDate || rec.date || '-')}` : 'Belum bayar'}" class="inline-flex flex-col items-center justify-center min-w-[40px] px-1.5 py-1 rounded-lg transition active:scale-90 ${paid ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-100 text-slate-300 hover:bg-slate-200'}">
-                            <span class="text-[10px] font-bold leading-none">${paid ? '✓' : '·'}</span>
-                            ${paid && shortDate ? `<span class="text-[8px] font-medium text-emerald-50 leading-none mt-0.5">${shortDate}</span>` : ''}
-                          </button>
-                        </td>`;
-                      }).join('')}
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
+        return `${toolbar}<div class="ui-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full compact-table text-left"><thead><tr class="border-b border-slate-200"><th class="sticky-col">Nama Siswa</th>${MONTHS.map(m => `<th class="text-center">${m.slice(0, 3)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-slate-100">${students.map(st => `<tr class="hover:bg-slate-50"><td class="sticky-col font-medium text-slate-800 max-w-[130px] truncate">${esc(st.name)}</td>${MONTHS.map(m => { const rec = st.infaq?.[m]; const paid = !!rec?.paid; const dParts = (rec?.date || '').split('-'); const shortDate = dParts.length === 3 ? `${dParts[2]}/${dParts[1]}` : ''; return `<td class="text-center align-middle py-1.5"><button type="button" onclick="openInfaqQuickEdit('${st.id}', '${m}')" class="inline-flex flex-col items-center justify-center min-w-[40px] px-1.5 py-1 rounded-lg transition active:scale-90 ${paid ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-100 text-slate-300 hover:bg-slate-200'}"><span class="text-[10px] font-bold leading-none">${paid ? '✓' : '·'}</span>${paid && shortDate ? `<span class="text-[8px] font-medium text-emerald-50 leading-none mt-0.5">${shortDate}</span>` : ''}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
       }
-
-      return `
-        ${toolbar}
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2"><p class="text-[10px] font-medium text-emerald-700">Terkumpul</p><p class="text-xs sm:text-sm font-bold text-emerald-800 truncate">${rp(collected)}</p></div>
-          <div class="bg-rose-50 border border-rose-100 rounded-xl p-2"><p class="text-[10px] font-medium text-rose-700">Kurang</p><p class="text-xs sm:text-sm font-bold text-rose-700 truncate">${rp(sisa)}</p></div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><p class="text-[10px] font-medium text-slate-600">Lunas</p><p class="text-xs sm:text-sm font-bold text-slate-800">${paidCount}/${students.length}</p></div>
-        </div>
-        <div class="ui-card rounded-2xl overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead>
-                <tr class="border-b border-slate-200">
-                  <th class="w-8 text-center">No</th>
-                  <th>Nama Siswa</th>
-                  <th class="text-right">Nominal</th>
-                  <th class="text-center">Status</th>
-                  <th class="text-center no-print">Edit</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${students.length === 0 ? `<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada data siswa.</td></tr>` : students.map((st, idx) => {
-                  const nom = getStudentInfaqNominal(st);
-                  const rec = st.infaq?.[month];
-                  const paid = !!rec?.paid;
-                  return `
-                    <tr class="hover:bg-slate-50">
-                      <td class="text-center text-slate-400">${idx + 1}</td>
-                      <td class="font-medium text-slate-800">${esc(st.name)}</td>
-                      <td class="text-right text-slate-600">${rp(paid ? (rec.amount || nom) : nom)}</td>
-                      <td class="text-center">
-                        <button type="button" onclick="toggleInfaq('${st.id}', '${month}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold transition active:scale-95 ${paid ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-50 text-rose-600 hover:bg-rose-100'}">${paid ? 'Lunas' : 'Belum'}</button>
-                      </td>
-                      <td class="text-center no-print">
-                        <button type="button" onclick="openInfaqQuickEdit('${st.id}', '${month}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-500 hover:text-emerald-700 transition">
-                          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                        </button>
-                      </td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      return `${toolbar}<div class="grid grid-cols-3 gap-2 text-center"><div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2"><p class="text-[10px] font-medium text-emerald-700">Terkumpul</p><p class="text-xs sm:text-sm font-bold text-emerald-800 truncate">${rp(collected)}</p></div><div class="bg-rose-50 border border-rose-100 rounded-xl p-2"><p class="text-[10px] font-medium text-rose-700">Kurang</p><p class="text-xs sm:text-sm font-bold text-rose-700 truncate">${rp(sisa)}</p></div><div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><p class="text-[10px] font-medium text-slate-600">Lunas</p><p class="text-xs sm:text-sm font-bold text-slate-800">${paidCount}/${students.length}</p></div></div><div class="ui-card rounded-2xl overflow-hidden"><div class="overflow-x-auto"><table class="w-full compact-table text-left"><thead><tr class="border-b border-slate-200"><th class="w-8 text-center">No</th><th>Nama Siswa</th><th class="text-right">Nominal</th><th class="text-center">Status</th><th class="text-center no-print">Edit</th></tr></thead><tbody class="divide-y divide-slate-100">${students.map((st, idx) => { const nom = getStudentInfaqNominal(st); const rec = st.infaq?.[month]; const paid = !!rec?.paid; return `<tr class="hover:bg-slate-50"><td class="text-center text-slate-400">${idx + 1}</td><td class="font-medium text-slate-800">${esc(st.name)}</td><td class="text-right text-slate-600">${rp(paid ? (rec.amount || nom) : nom)}</td><td class="text-center"><button type="button" onclick="toggleInfaq('${st.id}', '${month}')" class="px-2.5 py-1 rounded-full text-[10px] font-bold transition active:scale-95 ${paid ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-50 text-rose-600 hover:bg-rose-100'}">${paid ? 'Lunas' : 'Belum'}</button></td><td class="text-center no-print"><button type="button" onclick="openInfaqQuickEdit('${st.id}', '${month}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-500 hover:text-emerald-700 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button></td></tr>`; }).join('')}</tbody></table></div></div>`;
     }
 
     function toggleInfaq(studentId, month) {
-      const st = state.data.waliStudents.find(x => x.id === studentId);
+      const st = getWaliStudents().find(x => x.id === studentId);
       if (!st) return;
       if (!st.infaq) st.infaq = {};
-      if (st.infaq[month]?.paid) {
-        delete st.infaq[month];
-        saveData(`Infaq ${month} ${st.name} dibatalkan`);
-      } else {
-        st.infaq[month] = { paid: true, amount: getStudentInfaqNominal(st), date: todayStr() };
-        saveData(`Infaq ${month} ${st.name} lunas`);
-      }
+      if (st.infaq[month]?.paid) { delete st.infaq[month]; saveData(`Infaq ${month} ${st.name} dibatalkan`); }
+      else { st.infaq[month] = { paid: true, amount: getStudentInfaqNominal(st), date: todayStr() }; saveData(`Infaq ${month} ${st.name} lunas`); }
       render();
     }
 
     function renderWaliSetor() {
-      const students = state.data.waliStudents || [];
-      let totalInfaqCollected = 0;
-      let totalLks1Collected = 0;
-      let totalLks2Collected = 0;
+      const students = getWaliStudents();
+      let totalInfaqCollected = 0, totalLks1Collected = 0, totalLks2Collected = 0;
       students.forEach(st => {
         const nom = getStudentInfaqNominal(st);
-        if (st.infaq) {
-          Object.values(st.infaq).forEach(rec => {
-            if (rec && rec.paid) totalInfaqCollected += Number(rec.amount || nom);
-          });
-        }
+        if (st.infaq) Object.values(st.infaq).forEach(rec => { if (rec && rec.paid) totalInfaqCollected += Number(rec.amount || nom); });
         totalLks1Collected += getLksHistory(st.lks1).reduce((a, b) => a + Number(b.amount || 0), 0);
         totalLks2Collected += getLksHistory(st.lks2).reduce((a, b) => a + Number(b.amount || 0), 0);
       });
       const totalLksCollected = totalLks1Collected + totalLks2Collected;
-
       const deposits = (state.data.treasurerDeposits || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
       const depositedInfaq = deposits.filter(d => d.type === 'infaq').reduce((s, d) => s + Number(d.amount || 0), 0);
       const depositedLks = deposits.filter(d => d.type === 'lks').reduce((s, d) => s + Number(d.amount || 0), 0);
-
       const sisaInfaq = Math.max(0, totalInfaqCollected - depositedInfaq);
       const sisaLks = Math.max(0, totalLksCollected - depositedLks);
-
-      return `
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="ui-card rounded-2xl p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i> Setoran Infaq
-              </span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sisaInfaq > 0 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">
-                ${sisaInfaq > 0 ? 'Ada Sisa' : 'Semua Disetor'}
-              </span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 text-center pt-1">
-              <div class="bg-slate-50 rounded-xl p-2"><p class="text-[10px] text-slate-500">Terkumpul</p><p class="text-[11px] font-bold text-slate-800 truncate">${rp(totalInfaqCollected)}</p></div>
-              <div class="bg-emerald-50 rounded-xl p-2"><p class="text-[10px] text-emerald-700">Disetor</p><p class="text-[11px] font-bold text-emerald-800 truncate">${rp(depositedInfaq)}</p></div>
-              <div class="bg-rose-50 rounded-xl p-2"><p class="text-[10px] text-rose-700">Belum</p><p class="text-[11px] font-bold text-rose-700 truncate">${rp(sisaInfaq)}</p></div>
-            </div>
-            <button type="button" onclick="openSetorModal('infaq', ${sisaInfaq})" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition active:scale-95 no-print">
-              + Catat Setor Infaq
-            </button>
-          </div>
-
-          <div class="ui-card rounded-2xl p-4 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                <i data-lucide="book-copy" class="w-4 h-4 text-teal-600"></i> Setoran LKS (1 &amp; 2)
-              </span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sisaLks > 0 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">
-                ${sisaLks > 0 ? 'Ada Sisa' : 'Semua Disetor'}
-              </span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 text-center pt-1">
-              <div class="bg-slate-50 rounded-xl p-2"><p class="text-[10px] text-slate-500">Terkumpul</p><p class="text-[11px] font-bold text-slate-800 truncate">${rp(totalLksCollected)}</p></div>
-              <div class="bg-emerald-50 rounded-xl p-2"><p class="text-[10px] text-emerald-700">Disetor</p><p class="text-[11px] font-bold text-emerald-800 truncate">${rp(depositedLks)}</p></div>
-              <div class="bg-rose-50 rounded-xl p-2"><p class="text-[10px] text-rose-700">Belum</p><p class="text-[11px] font-bold text-rose-700 truncate">${rp(sisaLks)}</p></div>
-            </div>
-            <button type="button" onclick="openSetorModal('lks', ${sisaLks})" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition active:scale-95 no-print">
-              + Catat Setor LKS
-            </button>
-          </div>
-        </div>
-
-        <div class="ui-card rounded-2xl overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-            <h4 class="text-xs font-bold text-slate-800">Riwayat Setor ke Bendahara</h4>
-            <span class="text-[10px] font-semibold text-slate-500">${deposits.length} catatan</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead>
-                <tr class="border-b border-slate-200">
-                  <th>Tanggal</th>
-                  <th>Jenis</th>
-                  <th>Keterangan</th>
-                  <th class="text-right">Nominal</th>
-                  <th class="text-center no-print">Aksi</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100">
-                ${deposits.length === 0 ? `<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada catatan setoran ke bendahara.</td></tr>` : deposits.map(d => `
-                  <tr class="hover:bg-slate-50">
-                    <td class="text-slate-600 font-medium">${esc(d.date || '-')}</td>
-                    <td>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${d.type === 'infaq' ? 'bg-emerald-100 text-emerald-700' : 'bg-teal-100 text-teal-700'}">
-                        ${d.type === 'infaq' ? 'Infaq' : 'LKS'}
-                      </span>
-                    </td>
-                    <td class="text-slate-700">${esc(d.note || '-')}</td>
-                    <td class="text-right font-bold text-slate-800">${rp(d.amount)}</td>
-                    <td class="text-center no-print">
-                      <button type="button" onclick="deleteSetor('${d.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 transition">
-                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                      </button>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      return `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="ui-card rounded-2xl p-4 space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i> Setoran Infaq</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sisaInfaq > 0 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${sisaInfaq > 0 ? 'Ada Sisa' : 'Semua Disetor'}</span></div><div class="grid grid-cols-3 gap-2 text-center pt-1"><div class="bg-slate-50 rounded-xl p-2"><p class="text-[10px] text-slate-500">Terkumpul</p><p class="text-[11px] font-bold text-slate-800 truncate">${rp(totalInfaqCollected)}</p></div><div class="bg-emerald-50 rounded-xl p-2"><p class="text-[10px] text-emerald-700">Disetor</p><p class="text-[11px] font-bold text-emerald-800 truncate">${rp(depositedInfaq)}</p></div><div class="bg-rose-50 rounded-xl p-2"><p class="text-[10px] text-rose-700">Belum</p><p class="text-[11px] font-bold text-rose-700 truncate">${rp(sisaInfaq)}</p></div></div><button type="button" onclick="openSetorModal('infaq', ${sisaInfaq})" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition active:scale-95 no-print">+ Catat Setor Infaq</button></div><div class="ui-card rounded-2xl p-4 space-y-2"><div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i data-lucide="book-copy" class="w-4 h-4 text-teal-600"></i> Setoran LKS (1 &amp; 2)</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${sisaLks > 0 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}">${sisaLks > 0 ? 'Ada Sisa' : 'Semua Disetor'}</span></div><div class="grid grid-cols-3 gap-2 text-center pt-1"><div class="bg-slate-50 rounded-xl p-2"><p class="text-[10px] text-slate-500">Terkumpul</p><p class="text-[11px] font-bold text-slate-800 truncate">${rp(totalLksCollected)}</p></div><div class="bg-emerald-50 rounded-xl p-2"><p class="text-[10px] text-emerald-700">Disetor</p><p class="text-[11px] font-bold text-emerald-800 truncate">${rp(depositedLks)}</p></div><div class="bg-rose-50 rounded-xl p-2"><p class="text-[10px] text-rose-700">Belum</p><p class="text-[11px] font-bold text-rose-700 truncate">${rp(sisaLks)}</p></div></div><button type="button" onclick="openSetorModal('lks', ${sisaLks})" class="w-full py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold transition active:scale-95 no-print">+ Catat Setor LKS</button></div></div><div class="ui-card rounded-2xl overflow-hidden"><div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between"><h4 class="text-xs font-bold text-slate-800">Riwayat Setor ke Bendahara</h4><span class="text-[10px] font-semibold text-slate-500">${deposits.length} catatan</span></div><div class="overflow-x-auto"><table class="w-full compact-table text-left"><thead><tr class="border-b border-slate-200"><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th class="text-right">Nominal</th><th class="text-center no-print">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100">${deposits.length === 0 ? `<tr><td colspan="5" class="text-center py-6 text-slate-400">Belum ada catatan setoran ke bendahara.</td></tr>` : deposits.map(d => `<tr class="hover:bg-slate-50"><td class="text-slate-600 font-medium">${esc(d.date || '-')}</td><td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${d.type === 'infaq' ? 'bg-emerald-100 text-emerald-700' : 'bg-teal-100 text-teal-700'}">${d.type === 'infaq' ? 'Infaq' : 'LKS'}</span></td><td class="text-slate-700">${esc(d.note || '-')}</td><td class="text-right font-bold text-slate-800">${rp(d.amount)}</td><td class="text-center no-print"><button type="button" onclick="deleteSetor('${d.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td></tr>`).join('')}</tbody></table></div></div>`;
     }
 
     function openSetorModal(type, sisaDefault = 0) {
       const label = type === 'infaq' ? 'Infaq' : 'LKS (1 & 2)';
-      openModal(`Catat Setor ${label} ke Bendahara`, `
-        <form onsubmit="saveSetor(event, '${type}')" class="space-y-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Setor</label>
-            <input id="setorDate" type="date" required value="${todayStr()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Nominal Disetor (Rp) *</label>
-            <input id="setorAmount" type="number" min="1" required value="${sisaDefault > 0 ? sisaDefault : ''}" placeholder="Masukkan nominal" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Keterangan / Penerima</label>
-            <input id="setorNote" type="text" placeholder="Misal: Setor ke Bu Siti / Infaq Juli–Agustus" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" />
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Simpan Catatan Setoran</button>
-        </form>
-      `);
+      openModal(`Catat Setor ${label} ke Bendahara`, `<form onsubmit="saveSetor(event, '${type}')" class="space-y-3"><div><label class="block text-xs font-medium text-slate-600 mb-1">Tanggal Setor</label><input id="setorDate" type="date" required value="${todayStr()}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div><div><label class="block text-xs font-medium text-slate-600 mb-1">Nominal Disetor (Rp) *</label><input id="setorAmount" type="number" min="1" required value="${sisaDefault > 0 ? sisaDefault : ''}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div><div><label class="block text-xs font-medium text-slate-600 mb-1">Keterangan / Penerima</label><input id="setorNote" type="text" placeholder="Misal: Setor ke Bu Siti" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div><button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Simpan Catatan Setoran</button></form>`);
     }
 
     function saveSetor(e, type) {
@@ -865,75 +1067,44 @@
       if (!Array.isArray(state.data.treasurerDeposits)) state.data.treasurerDeposits = [];
       const amount = Number(document.getElementById('setorAmount').value || 0);
       if (amount <= 0) return;
-      state.data.treasurerDeposits.push({
-        id: uid('setor'),
-        type,
-        date: document.getElementById('setorDate').value || todayStr(),
-        amount,
-        note: document.getElementById('setorNote').value.trim()
-      });
+      state.data.treasurerDeposits.push({ id: uid('setor'), type, date: document.getElementById('setorDate').value || todayStr(), amount, note: document.getElementById('setorNote').value.trim() });
       saveData(`Setoran ${type === 'infaq' ? 'Infaq' : 'LKS'} ${rp(amount)} dicatat`);
-      closeModal();
-      render();
+      closeModal(); render();
     }
 
     function deleteSetor(id) {
       state.data.treasurerDeposits = (state.data.treasurerDeposits || []).filter(x => x.id !== id);
-      saveData('Catatan setoran dihapus');
-      render();
+      saveData('Catatan setoran dihapus'); render();
     }
 
     function openInfaqQuickEdit(studentId, month) {
-      const st = state.data.waliStudents.find(x => x.id === studentId);
+      const st = getWaliStudents().find(x => x.id === studentId);
       if (!st) return;
       const nominal = getStudentInfaqNominal(st);
       const rec = st.infaq?.[month];
       const currentPaid = rec?.paid ? Number(rec.amount || nominal) : nominal;
       const currentDate = rec?.date || todayStr();
-      openModal(`Infaq ${month} - ${st.name}`, `
-        <form onsubmit="saveInfaqQuickEdit(event, '${st.id}', '${month}')" class="space-y-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Nominal Infaq/bln Siswa (Rp)</label>
-            <input id="iqNominal" type="number" min="0" value="${nominal}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
-          </div>
-          <div class="pt-2 border-t border-slate-100 space-y-2.5">
-            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-              <input id="iqPaid" type="checkbox" ${rec?.paid ? 'checked' : ''} class="w-4 h-4 rounded accent-emerald-600" />
-              Sudah Lunas Bulan ${esc(month)}
-            </label>
-            <div class="grid grid-cols-2 gap-2">
-              <div><label class="block text-[10px] text-slate-500 mb-1">Nominal Dibayar (Rp)</label><input id="iqAmount" type="number" min="0" value="${currentPaid}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[10px] text-slate-500 mb-1">Tanggal Bayar</label><input id="iqDate" type="date" value="${currentDate}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div>
-            </div>
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Simpan Perubahan</button>
-        </form>
-      `);
+      openModal(`Infaq ${month} - ${st.name}`, `<form onsubmit="saveInfaqQuickEdit(event, '${st.id}', '${month}')" class="space-y-3"><div><label class="block text-xs font-medium text-slate-600 mb-1">Nominal Infaq/bln Siswa (Rp)</label><input id="iqNominal" type="number" min="0" value="${nominal}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div><div class="pt-2 border-t border-slate-100 space-y-2.5"><label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer"><input id="iqPaid" type="checkbox" ${rec?.paid ? 'checked' : ''} class="w-4 h-4 rounded accent-emerald-600" /> Sudah Lunas Bulan ${esc(month)}</label><div class="grid grid-cols-2 gap-2"><div><label class="block text-[10px] text-slate-500 mb-1">Nominal Dibayar (Rp)</label><input id="iqAmount" type="number" min="0" value="${currentPaid}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div><div><label class="block text-[10px] text-slate-500 mb-1">Tanggal Bayar</label><input id="iqDate" type="date" value="${currentDate}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div></div></div><button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Simpan Perubahan</button></form>`);
     }
 
     function saveInfaqQuickEdit(e, studentId, month) {
       e.preventDefault();
-      const st = state.data.waliStudents.find(x => x.id === studentId);
+      const st = getWaliStudents().find(x => x.id === studentId);
       if (!st) return;
       const newNominal = Number(document.getElementById('iqNominal').value || 0);
       st.infaqNominal = newNominal > 0 ? newNominal : Number(state.data.settings.infaqDefault || 0);
       if (!st.infaq) st.infaq = {};
-      if (document.getElementById('iqPaid').checked) {
-        st.infaq[month] = { paid: true, amount: Number(document.getElementById('iqAmount').value || st.infaqNominal), date: document.getElementById('iqDate').value || todayStr() };
-      } else {
-        delete st.infaq[month];
-      }
+      if (document.getElementById('iqPaid').checked) st.infaq[month] = { paid: true, amount: Number(document.getElementById('iqAmount').value || st.infaqNominal), date: document.getElementById('iqDate').value || todayStr() };
+      else delete st.infaq[month];
       saveData(`Infaq ${st.name} diperbarui`);
-      closeModal();
-      render();
+      closeModal(); render();
     }
 
     function renderWaliLks() {
-      const students = state.data.waliStudents;
+      const students = getWaliStudents();
       let lks1Collected = 0, lks1Target = 0, lks2Collected = 0, lks2Target = 0;
       students.forEach(st => {
-        lks1Target += getStudentLksPrice(st, 1);
-        lks2Target += getStudentLksPrice(st, 2);
+        lks1Target += getStudentLksPrice(st, 1); lks2Target += getStudentLksPrice(st, 2);
         lks1Collected += getLksHistory(st.lks1).reduce((a, b) => a + Number(b.amount || 0), 0);
         lks2Collected += getLksHistory(st.lks2).reduce((a, b) => a + Number(b.amount || 0), 0);
       });
@@ -946,33 +1117,11 @@
         if (status === 'Cicil') return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-700">Cicil ${history.length}x &bull; Sisa ${rp(sisa)}</span>`;
         return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-600">Belum</span>`;
       };
-      return `
-        <div class="grid grid-cols-2 gap-2">
-          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-2.5"><p class="text-[10px] font-medium text-indigo-700">LKS Semester 1</p><p class="text-xs sm:text-sm font-bold text-indigo-900 truncate">${rp(lks1Collected)}</p><p class="text-[10px] text-indigo-600">Target ${rp(lks1Target)}</p></div>
-          <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5"><p class="text-[10px] font-medium text-emerald-700">LKS Semester 2</p><p class="text-xs sm:text-sm font-bold text-emerald-900 truncate">${rp(lks2Collected)}</p><p class="text-[10px] text-emerald-600">Target ${rp(lks2Target)}</p></div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead><tr class="border-b border-slate-200"><th class="w-8 text-center">No</th><th>Nama Siswa</th><th class="text-center">LKS Smt 1</th><th class="text-center">LKS Smt 2</th></tr></thead>
-              <tbody class="divide-y divide-slate-100">
-                ${students.length === 0 ? `<tr><td colspan="4" class="text-center py-6 text-slate-400">Belum ada data siswa.</td></tr>` : students.map((st, idx) => `
-                  <tr class="hover:bg-slate-50">
-                    <td class="text-center text-slate-400">${idx + 1}</td>
-                    <td class="font-medium text-slate-800">${esc(st.name)}</td>
-                    <td class="text-center"><button onclick="openLksModal('${st.id}', 1)" class="hover:opacity-80 transition active:scale-95">${badge(st.lks1, getStudentLksPrice(st, 1))}</button></td>
-                    <td class="text-center"><button onclick="openLksModal('${st.id}', 2)" class="hover:opacity-80 transition active:scale-95">${badge(st.lks2, getStudentLksPrice(st, 2))}</button></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      return `<div class="grid grid-cols-2 gap-2"><div class="bg-indigo-50 border border-indigo-100 rounded-xl p-2.5"><p class="text-[10px] font-medium text-indigo-700">LKS Semester 1</p><p class="text-xs sm:text-sm font-bold text-indigo-900 truncate">${rp(lks1Collected)}</p><p class="text-[10px] text-indigo-600">Target ${rp(lks1Target)}</p></div><div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5"><p class="text-[10px] font-medium text-emerald-700">LKS Semester 2</p><p class="text-xs sm:text-sm font-bold text-emerald-900 truncate">${rp(lks2Collected)}</p><p class="text-[10px] text-emerald-600">Target ${rp(lks2Target)}</p></div></div><div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow"><div class="overflow-x-auto"><table class="w-full compact-table text-left"><thead><tr class="border-b border-slate-200"><th class="w-8 text-center">No</th><th>Nama Siswa</th><th class="text-center">LKS Smt 1</th><th class="text-center">LKS Smt 2</th></tr></thead><tbody class="divide-y divide-slate-100">${students.map((st, idx) => `<tr class="hover:bg-slate-50"><td class="text-center text-slate-400">${idx + 1}</td><td class="font-medium text-slate-800">${esc(st.name)}</td><td class="text-center"><button type="button" onclick="openLksModal('${st.id}', 1)" class="hover:opacity-80 transition active:scale-95">${badge(st.lks1, getStudentLksPrice(st, 1))}</button></td><td class="text-center"><button type="button" onclick="openLksModal('${st.id}', 2)" class="hover:opacity-80 transition active:scale-95">${badge(st.lks2, getStudentLksPrice(st, 2))}</button></td></tr>`).join('')}</tbody></table></div></div>`;
     }
 
     function openLksModal(studentId, smt) {
-      const st = state.data.waliStudents.find(x => x.id === studentId);
+      const st = getWaliStudents().find(x => x.id === studentId);
       if (!st) return;
       const key = smt === 1 ? 'lks1' : 'lks2';
       const price = getStudentLksPrice(st, smt);
@@ -980,115 +1129,12 @@
       const history = rec.history || [];
       const totalPaid = history.reduce((sum, item) => sum + Number(item.amount || 0), 0);
       const sisa = Math.max(0, price - totalPaid);
-      openModal(`LKS Semester ${smt} - ${st.name}`, `
-        <div class="space-y-3">
-          <div class="grid grid-cols-3 gap-2 text-center">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><p class="text-[10px] text-slate-500">Harga LKS</p><p class="text-xs font-bold text-slate-800">${rp(price)}</p></div>
-            <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2"><p class="text-[10px] text-emerald-700">Total Masuk</p><p class="text-xs font-bold text-emerald-800">${rp(totalPaid)}</p></div>
-            <div class="${sisa > 0 ? 'bg-rose-50 border-rose-100' : 'bg-emerald-50 border-emerald-100'} border rounded-xl p-2"><p class="text-[10px] ${sisa > 0 ? 'text-rose-700' : 'text-emerald-700'}">Kekurangan</p><p class="text-xs font-bold ${sisa > 0 ? 'text-rose-700' : 'text-emerald-800'}">${sisa > 0 ? rp(sisa) : 'Lunas'}</p></div>
-          </div>
-          <div class="space-y-1.5">
-            <p class="text-[11px] font-semibold text-slate-700">Riwayat Cicilan (${history.length})</p>
-            ${history.length === 0 ? `<div class="text-center py-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-[11px] text-slate-400">Belum ada riwayat cicilan.</div>` : `
-              <div class="max-h-40 overflow-y-auto space-y-1.5 pr-0.5">
-                ${history.map((item, idx) => `
-                  <div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-xs">
-                    <div><span class="font-semibold text-slate-800">Cicilan #${idx + 1}: ${rp(item.amount)}</span><p class="text-[10px] text-slate-400">${esc(item.date || '-')}</p></div>
-                    <button type="button" onclick="deleteLksInstallment('${st.id}', ${smt}, '${item.id}')" class="p-1.5 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                  </div>
-                `).join('')}
-              </div>
-            `}
-          </div>
-          <form onsubmit="addLksInstallment(event, '${st.id}', ${smt})" class="pt-2 border-t border-slate-100 space-y-2.5">
-            <div class="grid grid-cols-2 gap-2">
-              <div><label class="block text-[10px] text-slate-500 mb-1">Nominal (Rp)</label><input id="lksAddAmount" type="number" min="1" required value="${sisa > 0 ? sisa : ''}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[10px] text-slate-500 mb-1">Tanggal</label><input id="lksAddDate" type="date" value="${todayStr()}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="submit" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Tambah Cicilan</button>
-              <button type="button" onclick="downloadLksReceiptJPG('${st.id}', ${smt})" class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition"><i data-lucide="image-down" class="w-3.5 h-3.5"></i> Bukti JPG</button>
-            </div>
-            <button type="button" onclick="sendLksReceiptToWA('${st.id}', ${smt})" class="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Kirim Teks ke WA</button>
-            <button type="button" onclick="closeModal()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Tutup</button>
-          </form>
-        </div>
-      `);
-    }
-
-    function downloadLksReceiptJPG(studentId, smt) {
-      const st = state.data.waliStudents.find(x => x.id === studentId);
-      if (!st) return;
-      const s = state.data.settings;
-      const key = smt === 1 ? 'lks1' : 'lks2';
-      const price = getStudentLksPrice(st, smt);
-      const rec = syncLksRecord(st, key, price);
-      const history = rec.history || [];
-      const totalPaid = history.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-      const sisa = Math.max(0, price - totalPaid);
-      const width = 640, rowHeight = 32;
-      const height = 470 + Math.max(1, history.length) * rowHeight;
-      const canvas = document.createElement('canvas');
-      canvas.width = width; canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height);
-      ctx.fillStyle = '#0f766e'; ctx.fillRect(0, 0, width, 118);
-      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-      ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText('BUKTI PEMBAYARAN LKS SEMESTER ' + smt, width / 2, 46);
-      ctx.font = 'bold 17px Inter, sans-serif'; ctx.fillText(s.schoolName.toUpperCase(), width / 2, 74);
-      ctx.font = '13px Inter, sans-serif'; ctx.fillStyle = '#ccfbf1'; ctx.fillText(`Tahun Ajaran ${s.academicYear}`, width / 2, 97);
-      let y = 158; ctx.textAlign = 'left';
-      [['Nama Siswa', st.name], ['Kelas', s.waliClass], ['Harga LKS', rp(price)]].forEach(([label, val]) => {
-        ctx.font = '14px Inter, sans-serif'; ctx.fillStyle = '#64748b'; ctx.fillText(label, 42, y);
-        ctx.font = 'bold 15px Inter, sans-serif'; ctx.fillStyle = '#0f172a'; ctx.fillText(': ' + val, 175, y);
-        y += 28;
-      });
-      const badgeColor = rec.status === 'Lunas' ? '#059669' : (rec.status === 'Cicil' ? '#d97706' : '#e11d48');
-      ctx.fillStyle = badgeColor; ctx.beginPath(); ctx.roundRect(width - 150, 142, 108, 34, 8); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = 'bold 14px Inter, sans-serif'; ctx.fillText(rec.status.toUpperCase(), width - 96, 164);
-      y += 42; ctx.textAlign = 'left'; ctx.fillStyle = '#0f172a'; ctx.font = 'bold 15px Inter, sans-serif'; ctx.fillText('Riwayat Pembayaran / Cicilan', 42, y); y += 28;
-      if (history.length === 0) {
-        ctx.font = 'italic 14px Inter, sans-serif'; ctx.fillStyle = '#94a3b8'; ctx.fillText('Belum ada pembayaran', 42, y); y += rowHeight;
-      } else {
-        history.forEach((item, idx) => {
-          ctx.fillStyle = idx % 2 === 0 ? '#f8fafc' : '#ffffff'; ctx.fillRect(42, y - 20, width - 84, rowHeight);
-          ctx.textAlign = 'left'; ctx.font = '14px Inter, sans-serif'; ctx.fillStyle = '#334155'; ctx.fillText(`${idx + 1}. Cicilan (${item.date || '-'})`, 52, y);
-          ctx.textAlign = 'right'; ctx.font = 'bold 14px Inter, sans-serif'; ctx.fillStyle = '#0f172a'; ctx.fillText(rp(item.amount), width - 52, y);
-          y += rowHeight;
-        });
-      }
-      y += 10; ctx.fillStyle = '#f1f5f9'; ctx.beginPath(); ctx.roundRect(42, y, width - 84, 76, 10); ctx.fill();
-      ctx.textAlign = 'left'; ctx.font = 'bold 15px Inter, sans-serif'; ctx.fillStyle = '#065f46'; ctx.fillText('Total Masuk', 58, y + 30);
-      ctx.textAlign = 'right'; ctx.fillText(rp(totalPaid), width - 58, y + 30);
-      ctx.textAlign = 'left'; ctx.fillStyle = sisa > 0 ? '#be123c' : '#065f46'; ctx.fillText('Kekurangan', 58, y + 58);
-      ctx.textAlign = 'right'; ctx.fillText(sisa > 0 ? rp(sisa) : 'Rp 0 (LUNAS)', width - 58, y + 58);
-      y += 116; ctx.textAlign = 'right'; ctx.font = '13px Inter, sans-serif'; ctx.fillStyle = '#64748b'; ctx.fillText(`Dicetak: ${todayStr()}`, width - 42, y);
-      y += 22; ctx.font = 'bold 14px Inter, sans-serif'; ctx.fillStyle = '#0f172a'; ctx.fillText(`Wali Kelas: ${s.teacherName}`, width - 42, y);
-      const link = document.createElement('a');
-      link.download = `bukti_lks_smt${smt}_${st.name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-      showToast('Bukti JPG berhasil diunduh');
-    }
-
-    function sendLksReceiptToWA(studentId, smt) {
-      const st = state.data.waliStudents.find(x => x.id === studentId);
-      if (!st) return;
-      const s = state.data.settings;
-      const key = smt === 1 ? 'lks1' : 'lks2';
-      const price = getStudentLksPrice(st, smt);
-      const rec = syncLksRecord(st, key, price);
-      const history = rec.history || [];
-      const totalPaid = history.reduce((sum, item) => sum + Number(item.amount || 0), 0);
-      const sisa = Math.max(0, price - totalPaid);
-      const historyText = history.length ? history.map((item, idx) => `${idx + 1}. ${item.date || '-'} : ${rp(item.amount)}`).join('\n') : 'Belum ada pembayaran';
-      const message = `*BUKTI PEMBAYARAN LKS SEMESTER ${smt}*\n*${s.schoolName}*\nTahun Ajaran ${s.academicYear}\n--------------------------------\nNama Siswa : *${st.name}*\nKelas      : ${s.waliClass}\nHarga LKS  : ${rp(price)}\nStatus     : *${rec.status.toUpperCase()}*\n\n*Riwayat Pembayaran:*\n${historyText}\n--------------------------------\nTotal Masuk : *${rp(totalPaid)}*\nKekurangan  : *${sisa > 0 ? rp(sisa) : 'Rp 0 (LUNAS)'}*\n\n_Wali Kelas: ${s.teacherName}_`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+      openModal(`LKS Semester ${smt} - ${st.name}`, `<div class="space-y-3"><div class="grid grid-cols-3 gap-2 text-center"><div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><p class="text-[10px] text-slate-500">Harga LKS</p><p class="text-xs font-bold text-slate-800">${rp(price)}</p></div><div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2"><p class="text-[10px] text-emerald-700">Total Masuk</p><p class="text-xs font-bold text-emerald-800">${rp(totalPaid)}</p></div><div class="${sisa > 0 ? 'bg-rose-50 border-rose-100' : 'bg-emerald-50 border-emerald-100'} border rounded-xl p-2"><p class="text-[10px] ${sisa > 0 ? 'text-rose-700' : 'text-emerald-700'}">Kekurangan</p><p class="text-xs font-bold ${sisa > 0 ? 'text-rose-700' : 'text-emerald-800'}">${sisa > 0 ? rp(sisa) : 'Lunas'}</p></div></div><form onsubmit="addLksInstallment(event, '${st.id}', ${smt})" class="pt-2 border-t border-slate-100 space-y-2.5"><div class="grid grid-cols-2 gap-2"><div><label class="block text-[10px] text-slate-500 mb-1">Nominal (Rp)</label><input id="lksAddAmount" type="number" min="1" required value="${sisa > 0 ? sisa : ''}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div><div><label class="block text-[10px] text-slate-500 mb-1">Tanggal</label><input id="lksAddDate" type="date" value="${todayStr()}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div></div><button type="submit" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Tambah Cicilan</button></form></div>`);
     }
 
     function addLksInstallment(e, studentId, smt) {
       e.preventDefault();
-      const st = state.data.waliStudents.find(x => x.id === studentId);
+      const st = getWaliStudents().find(x => x.id === studentId);
       if (!st) return;
       const key = smt === 1 ? 'lks1' : 'lks2';
       const price = getStudentLksPrice(st, smt);
@@ -1100,121 +1146,57 @@
       st[key] = { ...st[key], history };
       syncLksRecord(st, key, price);
       saveData(`Cicilan ${rp(amount)} ditambahkan untuk ${st.name}`);
-      render();
-      openLksModal(studentId, smt);
-    }
-
-    function deleteLksInstallment(studentId, smt, installmentId) {
-      const st = state.data.waliStudents.find(x => x.id === studentId);
-      if (!st) return;
-      const key = smt === 1 ? 'lks1' : 'lks2';
-      const price = getStudentLksPrice(st, smt);
-      const history = getLksHistory(st[key]).filter(item => item.id !== installmentId);
-      st[key] = { ...st[key], history };
-      syncLksRecord(st, key, price);
-      saveData(`Riwayat cicilan ${st.name} dihapus`);
-      render();
-      openLksModal(studentId, smt);
+      closeModal(); render();
     }
 
     function renderWaliSiswa() {
-      const students = state.data.waliStudents;
-      return `
-        <div class="flex items-center justify-between no-print">
-          <p class="text-xs text-slate-500 font-medium">${students.length} siswa di ${esc(state.data.settings.waliClass)}</p>
-          <button onclick="openWaliStudentModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition active:scale-95"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Siswa</button>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead><tr class="border-b border-slate-200"><th class="w-10 text-center">No</th><th>NIS</th><th>Nama Lengkap</th><th class="text-right">Infaq/Bln</th><th class="text-right">LKS Smt 1</th><th class="text-right">LKS Smt 2</th><th class="text-center no-print">Aksi</th></tr></thead>
-              <tbody class="divide-y divide-slate-100">
-                ${students.length === 0 ? `<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada siswa.</td></tr>` : students.map((st, i) => `
-                  <tr class="hover:bg-slate-50">
-                    <td class="text-center text-slate-400">${i + 1}</td>
-                    <td class="text-slate-500">${esc(st.nis || '-')}</td>
-                    <td class="font-medium text-slate-800">${esc(st.name)}</td>
-                    <td class="text-right"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">${rp(getStudentInfaqNominal(st))}</span></td>
-                    <td class="text-right"><span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-semibold">${rp(getStudentLksPrice(st, 1))}</span></td>
-                    <td class="text-right"><span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold">${rp(getStudentLksPrice(st, 2))}</span></td>
-                    <td class="text-center no-print">
-                      <div class="flex items-center justify-center gap-1">
-                        <button onclick="openWaliStudentModal('${st.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                        <button onclick="deleteWaliStudent('${st.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                      </div>
-                    </td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      const students = getWaliStudents();
+      return `<div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow"><div class="overflow-x-auto"><table class="w-full compact-table text-left"><thead><tr class="border-b border-slate-200"><th class="w-10 text-center">No</th><th>NIS</th><th>Nama Lengkap</th><th class="text-right">Infaq/Bln</th><th class="text-right">LKS Smt 1</th><th class="text-right">LKS Smt 2</th><th class="text-center no-print">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100">${students.map((st, i) => `<tr class="hover:bg-slate-50"><td class="text-center text-slate-400">${i + 1}</td><td class="text-slate-500">${esc(st.nis || '-')}</td><td class="font-medium text-slate-800">${esc(st.name)}</td><td class="text-right"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">${rp(getStudentInfaqNominal(st))}</span></td><td class="text-right"><span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-semibold">${rp(getStudentLksPrice(st, 1))}</span></td><td class="text-right"><span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-semibold">${rp(getStudentLksPrice(st, 2))}</span></td><td class="text-center no-print"><div class="flex items-center justify-center gap-1"><button type="button" onclick="openWaliStudentModal('${st.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button type="button" onclick="deleteWaliStudent('${st.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></td></tr>`).join('')}</tbody></table></div></div>`;
     }
 
     function openWaliStudentModal(id = null) {
-      const st = id ? state.data.waliStudents.find(x => x.id === id) : null;
-      const defaultNominal = state.data.settings.infaqDefault;
-      const defaultLks1 = state.data.settings.lksSmt1Price;
-      const defaultLks2 = state.data.settings.lksSmt2Price;
-      openModal(st ? 'Edit Data Siswa' : 'Tambah Siswa Baru', `
-        <form onsubmit="saveWaliStudent(event, ${id ? `'${id}'` : 'null'})" class="space-y-3">
-          <div><label class="block text-xs font-medium text-slate-600 mb-1">NIS / No. Absen</label><input id="wsNis" type="text" value="${esc(st?.nis || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-          <div><label class="block text-xs font-medium text-slate-600 mb-1">Nama Lengkap *</label><input id="wsName" type="text" required value="${esc(st?.name || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-          <div><label class="block text-xs font-medium text-slate-600 mb-1">Nominal Infaq/bln (Rp)</label><input id="wsInfaqNominal" type="number" min="0" value="${st?.infaqNominal ?? ''}" placeholder="Default (${rp(defaultNominal)})" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="block text-xs font-medium text-slate-600 mb-1">LKS Smt 1 (Rp)</label><input id="wsLks1Nominal" type="number" min="0" value="${st?.lks1Nominal ?? ''}" placeholder="Default (${rp(defaultLks1)})" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-            <div><label class="block text-xs font-medium text-slate-600 mb-1">LKS Smt 2 (Rp)</label><input id="wsLks2Nominal" type="number" min="0" value="${st?.lks2Nominal ?? ''}" placeholder="Default (${rp(defaultLks2)})" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Simpan Data</button>
-        </form>
-      `);
+      const st = id ? getWaliStudents().find(x => x.id === id) : null;
+      openModal(st ? 'Edit Data Siswa' : 'Tambah Siswa Baru', `<form onsubmit="saveWaliStudent(event, ${id ? `'${id}'` : 'null'})" class="space-y-3"><div><label class="block text-xs font-medium text-slate-600 mb-1">NIS</label><input id="wsNis" type="text" value="${esc(st?.nis || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" /></div><div><label class="block text-xs font-medium text-slate-600 mb-1">Nama *</label><input id="wsName" type="text" required value="${esc(st?.name || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" /></div><button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Simpan</button></form>`);
     }
 
     function saveWaliStudent(e, id) {
       e.preventDefault();
       const nis = document.getElementById('wsNis').value.trim();
       const name = document.getElementById('wsName').value.trim();
-      const rawNominal = document.getElementById('wsInfaqNominal').value.trim();
-      const infaqNominal = rawNominal !== '' && Number(rawNominal) > 0 ? Number(rawNominal) : Number(state.data.settings.infaqDefault || 0);
-      const rawLks1 = document.getElementById('wsLks1Nominal').value.trim();
-      const lks1Nominal = rawLks1 !== '' && Number(rawLks1) > 0 ? Number(rawLks1) : Number(state.data.settings.lksSmt1Price || 0);
-      const rawLks2 = document.getElementById('wsLks2Nominal').value.trim();
-      const lks2Nominal = rawLks2 !== '' && Number(rawLks2) > 0 ? Number(rawLks2) : Number(state.data.settings.lksSmt2Price || 0);
       if (!name) return;
+      const classKey = resolveWaliClassKey(state.data);
+      const refClasses = state.data.subjects?.sub_eng?.classes || state.data.engClasses || {};
+      if (classKey && !Array.isArray(refClasses[classKey])) refClasses[classKey] = [];
       if (id) {
-        const st = state.data.waliStudents.find(x => x.id === id);
-        if (st) {
-          st.nis = nis; st.name = name; st.infaqNominal = infaqNominal; st.lks1Nominal = lks1Nominal; st.lks2Nominal = lks2Nominal;
-          syncLksRecord(st, 'lks1', lks1Nominal); syncLksRecord(st, 'lks2', lks2Nominal);
-        }
+        const st = getWaliStudents().find(x => x.id === id);
+        if (st) { st.nis = nis; st.name = name; }
         saveData('Data siswa diperbarui');
       } else {
-        state.data.waliStudents.push({ id: uid('w'), nis, name, infaqNominal, lks1Nominal, lks2Nominal, infaq: {}, lks1: { status: 'Belum', paid: 0, date: '' }, lks2: { status: 'Belum', paid: 0, date: '' } });
+        const newId = uid('w');
+        state.data.waliStudents.push({ id: newId, nis, name, infaqNominal: state.data.settings.infaqDefault, infaq: {}, lks1: { status: 'Belum', paid: 0, date: '' }, lks2: { status: 'Belum', paid: 0, date: '' } });
+        if (classKey) refClasses[classKey].push({ id: newId, nis, name });
         saveData('Siswa baru ditambahkan');
       }
       closeModal(); render();
     }
 
     function deleteWaliStudent(id) {
-      state.data.waliStudents = state.data.waliStudents.filter(x => x.id !== id);
+      state.data.waliStudents = (state.data.waliStudents || []).filter(x => x.id !== id);
       saveData('Siswa dihapus'); render();
     }
 
     function stepEngClass(dir) {
       const list = getEngClassList();
-      if (!list.length) return;
       const idx = list.indexOf(state.selectedEngClass);
-      const next = (idx + dir + list.length) % list.length;
-      state.selectedEngClass = list[next];
+      state.selectedEngClass = list[(idx + dir + list.length) % list.length];
       render();
     }
 
     function renderInggris() {
+      const subList = Object.values(state.data.subjects || {});
+      const activeSub = getActiveSubject(state.data);
       const list = getEngClassList();
-      if (!list.includes(state.selectedEngClass)) {
-        state.selectedEngClass = list[0] || '3A';
-      }
+      if (!list.includes(state.selectedEngClass)) state.selectedEngClass = list[0] || '3A';
       const cls = state.selectedEngClass;
       const subTabs = [
         { id: 'absen', label: 'Absensi', icon: 'calendar-check' },
@@ -1222,338 +1204,22 @@
         { id: 'nilai', label: 'Nilai', icon: 'clipboard-list' },
         { id: 'siswa', label: 'Siswa', icon: 'users' }
       ];
-      let body = '';
-      if (state.engSubTab === 'absen') body = renderEngAbsen();
-      else if (state.engSubTab === 'jurnal') body = renderEngJurnal();
-      else if (state.engSubTab === 'nilai') body = renderEngNilai();
-      else body = renderEngSiswa();
-
-      return `
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-2xl border border-slate-200/80 shadow-sm no-print">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <i data-lucide="layers" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-              <span class="text-xs font-bold text-slate-700 shrink-0 hidden sm:inline">Kelas</span>
-            </div>
-            <div class="flex items-center gap-1 flex-1 justify-end">
-              <button type="button" onclick="stepEngClass(-1)" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition active:scale-95 shrink-0"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-              <select onchange="state.selectedEngClass=this.value; render();" class="bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-emerald-800 focus:outline-none max-w-[160px]">
-                ${list.map(c => `<option value="${esc(c)}" ${c === cls ? 'selected' : ''}>Kelas ${esc(c)} (${(state.data.engClasses[c] || []).length})</option>`).join('')}
-              </select>
-              <button type="button" onclick="stepEngClass(1)" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition active:scale-95 shrink-0"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-              <button type="button" onclick="openManageEngClassesModal()" title="Kelola Kelas (Tambah/Edit/Hapus)" class="p-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition active:scale-95 shrink-0"><i data-lucide="folder-cog" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-          <div class="bg-slate-200/70 p-1 rounded-xl grid grid-cols-4 gap-1 no-print">
-            ${subTabs.map(t => `
-              <button onclick="state.engSubTab='${t.id}'; render();" class="flex items-center justify-center gap-1 py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold transition ${state.engSubTab === t.id ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}">
-                <i data-lucide="${t.icon}" class="w-3.5 h-3.5 shrink-0"></i> <span class="truncate">${t.label}</span>
-              </button>
-            `).join('')}
-          </div>
-          ${body}
-        </div>
-      `;
+      let body = state.engSubTab === 'absen' ? renderEngAbsen() : state.engSubTab === 'jurnal' ? renderEngJurnal() : state.engSubTab === 'nilai' ? renderEngNilai() : renderEngSiswa();
+      return `<div class="space-y-3"><div class="flex flex-wrap items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-2xl border border-slate-200/80 shadow-sm no-print"><div class="flex items-center gap-1.5 min-w-0 flex-1"><i data-lucide="book-open" class="w-4 h-4 text-indigo-600 shrink-0"></i><select onchange="switchSubject(this.value)" class="bg-indigo-50 border border-indigo-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-indigo-800 focus:outline-none min-w-0 flex-1 max-w-[200px]">${subList.map(sb => `<option value="${esc(sb.id)}" ${activeSub && sb.id === activeSub.id ? 'selected' : ''}>${esc(sb.name)}</option>`).join('')}</select></div><div class="flex items-center gap-1 justify-end"><button type="button" onclick="stepEngClass(-1)" class="p-1.5 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="chevron-left" class="w-4 h-4"></i></button><select onchange="state.selectedEngClass=this.value; render();" class="bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5 text-xs font-bold text-emerald-800">${list.map(c => `<option value="${esc(c)}" ${c === cls ? 'selected' : ''}>Kelas ${esc(c)}</option>`).join('')}</select><button type="button" onclick="stepEngClass(1)" class="p-1.5 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="chevron-right" class="w-4 h-4"></i></button></div></div><div class="bg-slate-200/70 p-1 rounded-xl grid grid-cols-4 gap-1 no-print">${subTabs.map(t => `<button type="button" onclick="state.engSubTab='${t.id}'; render();" class="flex items-center justify-center gap-1 py-2 rounded-lg text-[10px] sm:text-[11px] font-semibold ${state.engSubTab === t.id ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}"><i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i> ${t.label}</button>`).join('')}</div>${body}</div>`;
     }
 
-    function openManageEngClassesModal() {
-      const list = getEngClassList();
-      openModal('Kelola Kelas B. Inggris', `
-        <div class="space-y-3">
-          <form onsubmit="addEngClass(event)" class="flex gap-2">
-            <input id="newEngClassName" type="text" required placeholder="Nama kelas baru (mis: 1A, 2B)" class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" />
-            <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition shrink-0">+ Tambah</button>
-          </form>
-          <div class="space-y-1.5 max-h-64 overflow-y-auto pr-0.5">
-            ${list.map(c => `
-              <div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2">
-                <div>
-                  <span class="text-xs font-bold text-slate-800">Kelas ${esc(c)}</span>
-                  <span class="text-[10px] text-slate-500 ml-1.5">${(state.data.engClasses[c] || []).length} siswa</span>
-                </div>
-                <div class="flex items-center gap-1">
-                  <button type="button" onclick="openRenameEngClassModal('${esc(c)}')" class="p-1.5 rounded-lg bg-white hover:bg-emerald-100 text-slate-600 hover:text-emerald-700 border border-slate-200 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                  <button type="button" onclick="deleteEngClass('${esc(c)}')" class="p-1.5 rounded-lg bg-white hover:bg-rose-100 text-slate-600 hover:text-rose-600 border border-slate-200 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `);
-    }
-
-    function addEngClass(e) {
-      e.preventDefault();
-      const name = (document.getElementById('newEngClassName')?.value || '').trim();
-      if (!name) return;
-      if (!state.data.engClasses) state.data.engClasses = {};
-      if (state.data.engClasses[name]) {
-        showToast(`Kelas ${name} sudah ada!`, true);
-        return;
-      }
-      state.data.engClasses[name] = [];
-      state.selectedEngClass = name;
-      saveData(`Kelas ${name} ditambahkan`);
-      openManageEngClassesModal();
+    function switchSubject(subjectId) {
+      if (!state.data.subjects?.[subjectId]) return;
+      state.data.activeSubjectId = subjectId;
+      syncActiveSubjectMirror(state.data);
+      saveData(`Mapel aktif: ${state.data.subjects[subjectId].name}`);
       render();
-    }
-
-    function openRenameEngClassModal(oldName) {
-      openModal(`Edit Nama Kelas ${oldName}`, `
-        <form onsubmit="renameEngClass(event, '${esc(oldName)}')" class="space-y-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Nama Kelas Baru</label>
-            <input id="renameEngClassInput" type="text" required value="${esc(oldName)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" />
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="openManageEngClassesModal()" class="py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
-            <button type="submit" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Simpan</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function renameEngClass(e, oldName) {
-      e.preventDefault();
-      const newName = (document.getElementById('renameEngClassInput')?.value || '').trim();
-      if (!newName || newName === oldName) { openManageEngClassesModal(); return; }
-      if (state.data.engClasses[newName]) {
-        showToast(`Kelas ${newName} sudah ada!`, true);
-        return;
-      }
-      const nextClasses = {};
-      Object.keys(state.data.engClasses).forEach(k => {
-        nextClasses[k === oldName ? newName : k] = state.data.engClasses[k];
-      });
-      state.data.engClasses = nextClasses;
-      ['engAttendance', 'engGrades', 'engBabTitles', 'engJournals'].forEach(key => {
-        if (state.data[key] && state.data[key][oldName] !== undefined) {
-          state.data[key][newName] = state.data[key][oldName];
-          delete state.data[key][oldName];
-        }
-      });
-      if (state.selectedEngClass === oldName) state.selectedEngClass = newName;
-      saveData(`Kelas ${oldName} diubah menjadi ${newName}`);
-      openManageEngClassesModal();
-      render();
-    }
-
-    function deleteEngClass(name) {
-      const list = getEngClassList();
-      if (list.length <= 1) {
-        showToast('Minimal harus ada 1 kelas!', true);
-        return;
-      }
-      delete state.data.engClasses[name];
-      ['engAttendance', 'engGrades', 'engBabTitles', 'engJournals'].forEach(key => {
-        if (state.data[key]) delete state.data[key][name];
-      });
-      const remaining = getEngClassList();
-      if (state.selectedEngClass === name) state.selectedEngClass = remaining[0];
-      saveData(`Kelas ${name} dihapus`);
-      openManageEngClassesModal();
-      render();
-    }
-
-    function getBabTitle(cls, key) {
-      return (state.data.engBabTitles?.[cls] || {})[key] || '';
-    }
-
-    function renderEngJurnal() {
-      const cls = state.selectedEngClass;
-      const journals = (state.data.engJournals?.[cls] || []).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-      const b1 = getBabTitle(cls, 'b1'), b2 = getBabTitle(cls, 'b2'), b3 = getBabTitle(cls, 'b3');
-      const babLabel = { b1: b1 ? `Bab 1: ${b1}` : 'Bab 1', b2: b2 ? `Bab 2: ${b2}` : 'Bab 2', b3: b3 ? `Bab 3: ${b3}` : 'Bab 3', mid: 'MID / STS', asas: 'ASAS / SAS' };
-      return `
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-3.5 shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between"><h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5"><i data-lucide="bookmark" class="w-3.5 h-3.5 text-indigo-600"></i> Judul Bab (Kelas ${cls})</h4><span class="text-[10px] text-slate-400">Otomatis tersimpan</span></div>
-          <div class="space-y-2">
-            <div class="flex items-center gap-2"><span class="w-12 text-[11px] font-bold text-indigo-700 shrink-0">Bab 1</span><input type="text" value="${esc(b1)}" placeholder="Contoh: My Daily Activities" onchange="saveBabTitle('b1', this.value)" class="flex-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs focus:outline-none" /></div>
-            <div class="flex items-center gap-2"><span class="w-12 text-[11px] font-bold text-indigo-700 shrink-0">Bab 2</span><input type="text" value="${esc(b2)}" placeholder="Contoh: Describing People" onchange="saveBabTitle('b2', this.value)" class="flex-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs focus:outline-none" /></div>
-            <div class="flex items-center gap-2"><span class="w-12 text-[11px] font-bold text-indigo-700 shrink-0">Bab 3</span><input type="text" value="${esc(b3)}" placeholder="Contoh: Food and Drinks" onchange="saveBabTitle('b3', this.value)" class="flex-1 rounded-xl border border-slate-200 px-3 py-1.5 text-xs focus:outline-none" /></div>
-          </div>
-        </div>
-        <div class="flex items-center justify-between no-print pt-1">
-          <p class="text-xs font-bold text-slate-700">Riwayat Jurnal (${journals.length})</p>
-          <button onclick="openEngJournalModal()" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition active:scale-95"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Jurnal</button>
-        </div>
-        <div class="space-y-2">
-          ${journals.length === 0 ? `<div class="bg-white rounded-2xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-400">Belum ada jurnal di Kelas ${cls}.</div>` : journals.map(j => `
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm space-y-1.5">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-1.5"><span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-bold">${esc(babLabel[j.bab] || j.bab)}</span><span class="text-[11px] font-medium text-slate-500">${esc(j.date || '-')}</span></div>
-                  <h5 class="text-xs font-bold text-slate-800 mt-1">${esc(j.topic)}</h5>
-                </div>
-                <div class="flex items-center gap-1 shrink-0 no-print">
-                  <button onclick="openEngJournalModal('${j.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-500"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                  <button onclick="deleteEngJournal('${j.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                </div>
-              </div>
-              ${j.notes ? `<p class="text-[11px] text-slate-600 bg-slate-50 rounded-xl px-2.5 py-1.5">${esc(j.notes)}</p>` : ''}
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function saveBabTitle(key, value) {
-      const cls = state.selectedEngClass;
-      if (!state.data.engBabTitles) state.data.engBabTitles = {};
-      if (!state.data.engBabTitles[cls]) state.data.engBabTitles[cls] = {};
-      state.data.engBabTitles[cls][key] = value.trim();
-      saveData(`Judul ${key.toUpperCase()} kelas ${cls} disimpan`);
-    }
-
-    function openEngJournalModal(id = null) {
-      const cls = state.selectedEngClass;
-      const item = id ? (state.data.engJournals?.[cls] || []).find(x => x.id === id) : null;
-      const b1 = getBabTitle(cls, 'b1'), b2 = getBabTitle(cls, 'b2'), b3 = getBabTitle(cls, 'b3');
-      openModal(item ? `Edit Jurnal (${cls})` : `Tambah Jurnal (${cls})`, `
-        <form onsubmit="saveEngJournal(event, ${id ? `'${id}'` : 'null'})" class="space-y-3">
-          <div class="grid grid-cols-2 gap-2">
-            <div><label class="block text-xs font-medium text-slate-600 mb-1">Tanggal</label><input id="ejDate" type="date" required value="${esc(item?.date || state.selectedDate || todayStr())}" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs focus:outline-none" /></div>
-            <div><label class="block text-xs font-medium text-slate-600 mb-1">Bab / Sesi</label>
-              <select id="ejBab" class="w-full rounded-xl border border-slate-200 px-2.5 py-2 text-xs font-semibold text-slate-700 focus:outline-none">
-                <option value="b1" ${item?.bab === 'b1' ? 'selected' : ''}>Bab 1${b1 ? ` - ${esc(b1)}` : ''}</option>
-                <option value="b2" ${item?.bab === 'b2' ? 'selected' : ''}>Bab 2${b2 ? ` - ${esc(b2)}` : ''}</option>
-                <option value="b3" ${item?.bab === 'b3' ? 'selected' : ''}>Bab 3${b3 ? ` - ${esc(b3)}` : ''}</option>
-                <option value="mid" ${item?.bab === 'mid' ? 'selected' : ''}>MID / STS</option>
-                <option value="asas" ${item?.bab === 'asas' ? 'selected' : ''}>ASAS / SAS</option>
-              </select>
-            </div>
-          </div>
-          <div><label class="block text-xs font-medium text-slate-600 mb-1">Materi / Kegiatan *</label><input id="ejTopic" type="text" required value="${esc(item?.topic || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-          <div><label class="block text-xs font-medium text-slate-600 mb-1">Catatan</label><textarea id="ejNotes" rows="3" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none">${esc(item?.notes || '')}</textarea></div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Simpan Jurnal</button>
-        </form>
-      `);
-    }
-
-    function saveEngJournal(e, id) {
-      e.preventDefault();
-      const cls = state.selectedEngClass;
-      if (!state.data.engJournals) state.data.engJournals = {};
-      if (!state.data.engJournals[cls]) state.data.engJournals[cls] = [];
-      const payload = { date: document.getElementById('ejDate').value || todayStr(), bab: document.getElementById('ejBab').value, topic: document.getElementById('ejTopic').value.trim(), notes: document.getElementById('ejNotes').value.trim() };
-      if (!payload.topic) return;
-      if (id) {
-        const idx = state.data.engJournals[cls].findIndex(x => x.id === id);
-        if (idx !== -1) state.data.engJournals[cls][idx] = { ...state.data.engJournals[cls][idx], ...payload };
-        saveData('Jurnal diperbarui');
-      } else {
-        state.data.engJournals[cls].push({ id: uid('jrn'), ...payload });
-        saveData('Jurnal ditambahkan');
-      }
-      closeModal(); render();
-    }
-
-    function deleteEngJournal(id) {
-      const cls = state.selectedEngClass;
-      state.data.engJournals[cls] = (state.data.engJournals[cls] || []).filter(x => x.id !== id);
-      saveData('Jurnal dihapus'); render();
     }
 
     function renderEngAbsen() {
-      const cls = state.selectedEngClass;
-      const students = state.data.engClasses[cls] || [];
-      const date = state.selectedDate || todayStr();
-      const attMap = state.data.engAttendance?.[cls] || {};
-      const dayAtt = attMap[date] || {};
-      const smt = state.engSemester || 1;
-      const viewToggle = `
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-2xl border border-slate-200/80 shadow-sm no-print">
-          <div class="flex items-center bg-slate-100 p-0.5 rounded-lg">
-            <button onclick="state.engAbsenView='daily'; render();" class="px-3 py-1.5 rounded-md text-[11px] font-semibold transition ${state.engAbsenView !== 'rekap' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500'}">Harian</button>
-            <button onclick="state.engAbsenView='rekap'; render();" class="px-3 py-1.5 rounded-md text-[11px] font-semibold transition ${state.engAbsenView === 'rekap' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500'}">Rekap Semester</button>
-          </div>
-          <span class="text-[11px] font-medium text-slate-500 pr-1">Kelas ${cls}</span>
-        </div>
-      `;
-      if (state.engAbsenView !== 'rekap') {
-        const statuses = [
-          { k: 'H', label: 'H', active: 'bg-emerald-500 text-white border-emerald-500' },
-          { k: 'S', label: 'S', active: 'bg-amber-500 text-white border-amber-500' },
-          { k: 'I', label: 'I', active: 'bg-sky-500 text-white border-sky-500' },
-          { k: 'A', label: 'A', active: 'bg-rose-500 text-white border-rose-500' }
-        ];
-        const count = { H: 0, S: 0, I: 0, A: 0 };
-        students.forEach(st => { const v = dayAtt[st.id]; if (v && count[v] !== undefined) count[v]++; });
-        return `
-          ${viewToggle}
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm no-print">
-            <input type="date" value="${date}" onchange="state.selectedDate=this.value; render();" class="bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none" />
-            <button onclick="markAllPresent()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition active:scale-95">Hadirkan Semua</button>
-          </div>
-          <div class="grid grid-cols-4 gap-2 text-center">
-            <div class="bg-emerald-50 border border-emerald-100 rounded-xl py-1.5"><span class="text-[10px] text-emerald-700 font-medium">Hadir</span><p class="text-sm font-bold text-emerald-800">${count.H}</p></div>
-            <div class="bg-amber-50 border border-amber-100 rounded-xl py-1.5"><span class="text-[10px] text-amber-700 font-medium">Sakit</span><p class="text-sm font-bold text-amber-800">${count.S}</p></div>
-            <div class="bg-sky-50 border border-sky-100 rounded-xl py-1.5"><span class="text-[10px] text-sky-700 font-medium">Izin</span><p class="text-sm font-bold text-sky-800">${count.I}</p></div>
-            <div class="bg-rose-50 border border-rose-100 rounded-xl py-1.5"><span class="text-[10px] text-rose-700 font-medium">Alpa</span><p class="text-sm font-bold text-rose-800">${count.A}</p></div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-            <div class="overflow-x-auto">
-              <table class="w-full compact-table text-left">
-                <thead><tr class="border-b border-slate-200"><th class="w-8 text-center">No</th><th>Nama Siswa</th><th class="text-center">Keterangan (H / S / I / A)</th></tr></thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${students.length === 0 ? `<tr><td colspan="3" class="text-center py-6 text-slate-400">Belum ada siswa di kelas ${cls}.</td></tr>` : students.map((st, idx) => {
-                    const cur = dayAtt[st.id] || '';
-                    return `
-                      <tr class="hover:bg-slate-50">
-                        <td class="text-center text-slate-400">${idx + 1}</td>
-                        <td class="font-medium text-slate-800">${esc(st.name)}</td>
-                        <td class="text-center"><div class="inline-flex items-center gap-1">${statuses.map(s => `<button onclick="setAttendance('${st.id}', '${s.k}')" class="w-9 h-9 rounded-lg border text-xs font-bold transition active:scale-90 ${cur === s.k ? s.active : 'bg-slate-50 border-slate-200 text-slate-400 hover:bg-slate-100'}">${s.label}</button>`).join('')}</div></td>
-                      </tr>
-                    `;
-                  }).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-      const isDateInSemester = (dStr, sNum) => {
-        const parts = (dStr || '').split('-');
-        if (parts.length < 2) return false;
-        const m = Number(parts[1]);
-        return sNum === 1 ? (m >= 7 && m <= 12) : (m >= 1 && m <= 6);
-      };
-      const smtDates = Object.keys(attMap).filter(d => isDateInSemester(d, smt)).sort();
-      return `
-        ${viewToggle}
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2.5 rounded-2xl border border-slate-200/80 shadow-sm no-print">
-          <div class="flex items-center gap-1.5">
-            <button onclick="state.engSemester=1; render();" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${smt === 1 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">Smt 1 (Jul–Des)</button>
-            <button onclick="state.engSemester=2; render();" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${smt === 2 ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">Smt 2 (Jan–Jun)</button>
-          </div>
-          <span class="text-[11px] font-medium text-slate-500">${smtDates.length} pertemuan</span>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead><tr class="border-b border-slate-200"><th class="sticky-col">Nama Siswa</th><th class="text-center text-emerald-700">H</th><th class="text-center text-amber-700">S</th><th class="text-center text-sky-700">I</th><th class="text-center text-rose-700">A</th><th class="text-center">% Hadir</th><th class="text-center no-print">Riwayat</th></tr></thead>
-              <tbody class="divide-y divide-slate-100">
-                ${students.length === 0 ? `<tr><td colspan="7" class="text-center py-6 text-slate-400">Belum ada siswa di kelas ${cls}.</td></tr>` : students.map(st => {
-                  let H = 0, S = 0, I = 0, A = 0;
-                  smtDates.forEach(d => { const v = attMap[d]?.[st.id]; if (v === 'H') H++; else if (v === 'S') S++; else if (v === 'I') I++; else if (v === 'A') A++; });
-                  const total = H + S + I + A;
-                  return `
-                    <tr class="hover:bg-slate-50">
-                      <td class="sticky-col font-medium text-slate-800 max-w-[130px] truncate">${esc(st.name)}</td>
-                      <td class="text-center font-semibold text-emerald-700">${H}</td>
-                      <td class="text-center font-semibold text-amber-700">${S}</td>
-                      <td class="text-center font-semibold text-sky-700">${I}</td>
-                      <td class="text-center font-semibold text-rose-700">${A}</td>
-                      <td class="text-center font-bold text-indigo-700">${total ? Math.round((H / total) * 100) + '%' : '-'}</td>
-                      <td class="text-center no-print"><button onclick="openAttendanceHistoryModal('${st.id}', ${smt})" class="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600"><i data-lucide="eye" class="w-3.5 h-3.5"></i></button></td>
-                    </tr>
-                  `;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
+      const cls = state.selectedEngClass, students = state.data.engClasses[cls] || [], date = state.selectedDate || todayStr();
+      const dayAtt = (state.data.engAttendance?.[cls] || {})[date] || {};
+      return `<div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden"><table class="w-full compact-table text-left"><thead><tr><th class="w-8 text-center">No</th><th>Nama Siswa</th><th class="text-center">Status</th></tr></thead><tbody class="divide-y divide-slate-100">${students.map((st, i) => `<tr class="hover:bg-slate-50"><td class="text-center text-slate-400">${i+1}</td><td class="font-medium">${esc(st.name)}</td><td class="text-center"><div class="inline-flex gap-1">${['H','S','I','A'].map(k => `<button type="button" onclick="setAttendance('${st.id}','${k}')" class="w-8 h-8 rounded-lg border text-xs font-bold ${dayAtt[st.id]===k ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 border-slate-200 text-slate-500'}">${k}</button>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
     }
 
     function setAttendance(studentId, status) {
@@ -1565,32 +1231,14 @@
       saveData('Absensi diperbarui'); render();
     }
 
-    function markAllPresent() {
-      const cls = state.selectedEngClass, date = state.selectedDate || todayStr();
-      const students = state.data.engClasses[cls] || [];
-      if (!state.data.engAttendance) state.data.engAttendance = {};
-      if (!state.data.engAttendance[cls]) state.data.engAttendance[cls] = {};
-      if (!state.data.engAttendance[cls][date]) state.data.engAttendance[cls][date] = {};
-      students.forEach(st => { state.data.engAttendance[cls][date][st.id] = 'H'; });
-      saveData('Semua siswa ditandai Hadir'); render();
+    function renderEngJurnal() {
+      const cls = state.selectedEngClass, journals = state.data.engJournals?.[cls] || [];
+      return `<div class="bg-white rounded-2xl p-4 border border-slate-200/80 space-y-2"><p class="text-xs font-bold text-slate-800">Jurnal Kelas ${esc(cls)} (${journals.length})</p>${journals.length ? journals.map(j => `<div class="p-2.5 rounded-xl bg-slate-50 text-xs"><b>${esc(j.date)}</b> - ${esc(j.topic)}</div>`).join('') : '<p class="text-xs text-slate-400">Belum ada jurnal.</p>'}</div>`;
     }
 
-    function openAttendanceHistoryModal(studentId, smt) {
-      const cls = state.selectedEngClass;
-      const st = (state.data.engClasses[cls] || []).find(x => x.id === studentId);
-      if (!st) return;
-      const attMap = state.data.engAttendance?.[cls] || {};
-      const rows = Object.keys(attMap).filter(d => {
-        const m = Number((d || '').split('-')[1]);
-        return (smt === 1 ? m >= 7 && m <= 12 : m >= 1 && m <= 6) && attMap[d]?.[studentId];
-      }).sort().reverse();
-      const badge = { H: 'bg-emerald-100 text-emerald-700', S: 'bg-amber-100 text-amber-700', I: 'bg-sky-100 text-sky-700', A: 'bg-rose-100 text-rose-700' };
-      const label = { H: 'Hadir', S: 'Sakit', I: 'Izin', A: 'Alpa' };
-      openModal(`Riwayat Absensi Smt ${smt} - ${st.name}`, `
-        <div class="space-y-2 max-h-72 overflow-y-auto pr-1">
-          ${rows.length === 0 ? `<p class="text-xs text-slate-400 text-center py-4">Belum ada catatan absensi di Semester ${smt}.</p>` : rows.map(d => `<div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-2 text-xs"><span class="font-medium text-slate-700">${esc(d)}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge[attMap[d][studentId]] || 'bg-slate-200 text-slate-600'}">${label[attMap[d][studentId]] || attMap[d][studentId]}</span></div>`).join('')}
-        </div>
-      `);
+    function renderEngNilai() {
+      const cls = state.selectedEngClass, students = state.data.engClasses[cls] || [], grades = state.data.engGrades?.[cls] || {};
+      return `<div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden"><table class="w-full compact-table text-left"><thead><tr><th class="w-8 text-center">No</th><th>Nama Siswa</th><th class="text-center">T1</th><th class="text-center">ASAS</th></tr></thead><tbody class="divide-y divide-slate-100">${students.map((st, i) => { const g = grades[st.id] || {}; return `<tr><td class="text-center text-slate-400">${i+1}</td><td class="font-medium">${esc(st.name)}</td><td class="text-center"><input type="number" min="0" max="100" value="${g.t1 ?? ''}" onchange="setGrade('${st.id}','t1',this.value)" class="w-16 text-center rounded-lg border border-slate-200 py-1 text-xs" /></td><td class="text-center"><input type="number" min="0" max="100" value="${g.asas ?? ''}" onchange="setGrade('${st.id}','asas',this.value)" class="w-16 text-center rounded-lg border border-slate-200 py-1 text-xs" /></td></tr>`; }).join('')}</tbody></table></div>`;
     }
 
     function setGrade(studentId, field, value) {
@@ -1602,321 +1250,80 @@
       saveData('Nilai disimpan'); render();
     }
 
-    function renderEngNilai() {
-      const cls = state.selectedEngClass;
-      const students = state.data.engClasses[cls] || [];
-      const grades = state.data.engGrades?.[cls] || {};
-      const b1Title = getBabTitle(cls, 'b1'), b2Title = getBabTitle(cls, 'b2'), b3Title = getBabTitle(cls, 'b3');
-      const fields = [
-        { k: 't1', label: 'T1', full: 'Tugas 1', hasRemidi: false },
-        { k: 't2', label: 'T2', full: 'Tugas 2', hasRemidi: false },
-        { k: 't3', label: 'T3', full: 'Tugas 3', hasRemidi: false },
-        { k: 't4', label: 'T4', full: 'Tugas 4', hasRemidi: false },
-        { k: 't5', label: 'T5', full: 'Tugas 5', hasRemidi: false },
-        { k: 't6', label: 'T6', full: 'Tugas 6', hasRemidi: false },
-        { k: 'b1', label: 'B1', full: b1Title ? `Bab 1: ${b1Title}` : 'Bab 1', hasRemidi: true },
-        { k: 'b2', label: 'B2', full: b2Title ? `Bab 2: ${b2Title}` : 'Bab 2', hasRemidi: true },
-        { k: 'b3', label: 'B3', full: b3Title ? `Bab 3: ${b3Title}` : 'Bab 3', hasRemidi: true },
-        { k: 'mid', label: 'MID', full: 'MID / STS', hasRemidi: true },
-        { k: 'asas', label: 'ASAS', full: 'ASAS / SAS', hasRemidi: true }
-      ];
-      const curField = fields.find(f => f.k === state.selectedGradeField) || fields[0];
-      const getFinalScore = (g, f) => {
-        if (!g || !f) return null;
-        const raw = g[f.k];
-        const numRaw = (raw !== '' && raw !== undefined && raw !== null) ? Number(raw) : null;
-        if (!f.hasRemidi) return numRaw;
-        const rem = g[f.k + '_r'];
-        const numRem = (rem !== '' && rem !== undefined && rem !== null) ? Number(rem) : null;
-        if (numRaw !== null && numRem !== null) return Math.max(numRaw, numRem);
-        return numRem !== null ? numRem : numRaw;
-      };
-      const avgGroup = (g, keys) => {
-        const vals = keys.map(k => { const f = fields.find(x => x.k === k); return f ? getFinalScore(g, f) : null; }).filter(v => v !== null);
-        return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
-      };
-      const viewToggle = `
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-2xl border border-slate-200/80 shadow-sm no-print">
-          <div class="flex items-center bg-slate-100 p-0.5 rounded-lg">
-            <button onclick="state.engNilaiView='input'; render();" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition ${state.engNilaiView !== 'rekap' && state.engNilaiView !== 'raport' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500'}">Input Pertemuan</button>
-            <button onclick="state.engNilaiView='rekap'; render();" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition ${state.engNilaiView === 'rekap' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500'}">Rekap Nilai</button>
-            <button onclick="state.engNilaiView='raport'; render();" class="px-2.5 py-1.5 rounded-md text-[11px] font-semibold transition ${state.engNilaiView === 'raport' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500'}">Nilai Raport</button>
-          </div>
-          <div class="flex items-center gap-1.5 pr-1">
-            ${(state.engNilaiView === 'rekap' || state.engNilaiView === 'raport') ? `<button type="button" onclick="exportEngNilaiExcel('${state.engNilaiView}')" title="Download Excel" class="p-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/80 transition active:scale-95"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i></button>` : ''}
-            <span class="text-[11px] font-medium text-slate-500">Kelas ${cls}</span>
-          </div>
-        </div>
-      `;
-      if (state.engNilaiView !== 'rekap' && state.engNilaiView !== 'raport') {
-        const curIdx = fields.findIndex(f => f.k === curField.k);
-        const prevKey = fields[(curIdx - 1 + fields.length) % fields.length].k;
-        const nextKey = fields[(curIdx + 1) % fields.length].k;
-        const filledCount = students.filter(st => { const v = grades[st.id]?.[curField.k]; return v !== '' && v !== undefined && v !== null; }).length;
-        return `
-          ${viewToggle}
-          <div class="bg-white rounded-2xl border border-slate-200/80 p-3 shadow-sm space-y-2.5 no-print">
-            <div class="flex items-center justify-between gap-2"><span class="text-[11px] font-semibold text-slate-500">Pilih Pertemuan / Penilaian</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${filledCount}/${students.length} terisi</span></div>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="state.selectedGradeField='${prevKey}'; render();" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition active:scale-95 shrink-0"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-              <select onchange="state.selectedGradeField=this.value; render();" class="flex-1 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 text-xs font-bold text-indigo-700 focus:outline-none">
-                <optgroup label="Nilai Tugas / Harian">${fields.filter(f => !f.hasRemidi).map(f => `<option value="${f.k}" ${f.k === curField.k ? 'selected' : ''}>${esc(f.full)}</option>`).join('')}</optgroup>
-                <optgroup label="Bab & Ujian (dengan Remidi)">${fields.filter(f => f.hasRemidi).map(f => `<option value="${f.k}" ${f.k === curField.k ? 'selected' : ''}>${esc(f.full)}</option>`).join('')}</optgroup>
-              </select>
-              <button type="button" onclick="state.selectedGradeField='${nextKey}'; render();" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition active:scale-95 shrink-0"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-            <div class="overflow-x-auto">
-              <table class="w-full compact-table text-left">
-                <thead><tr class="border-b border-slate-200"><th class="w-8 text-center">No</th><th>Nama Siswa</th>${curField.hasRemidi ? `<th class="text-center w-20">Asli</th><th class="text-center w-20">Remidi</th><th class="text-center w-16 text-indigo-700">Akhir</th>` : `<th class="text-center w-24">Nilai</th>`}</tr></thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${students.length === 0 ? `<tr><td colspan="${curField.hasRemidi ? 5 : 3}" class="text-center py-6 text-slate-400">Belum ada siswa di kelas ${cls}.</td></tr>` : students.map((st, idx) => {
-                    const g = grades[st.id] || {};
-                    const rawVal = g[curField.k] ?? '', remVal = g[curField.k + '_r'] ?? '';
-                    const finalScore = getFinalScore(g, curField);
-                    if (curField.hasRemidi) {
-                      return `<tr class="hover:bg-slate-50"><td class="text-center text-slate-400">${idx + 1}</td><td class="font-medium text-slate-800">${esc(st.name)}</td><td class="text-center"><input type="number" min="0" max="100" inputmode="numeric" value="${rawVal}" placeholder="-" onchange="setGrade('${st.id}', '${curField.k}', this.value)" class="w-16 text-center rounded-lg border border-slate-200 bg-slate-50 focus:bg-white py-1.5 text-xs font-bold text-slate-800 focus:outline-none" /></td><td class="text-center"><input type="number" min="0" max="100" inputmode="numeric" value="${remVal}" placeholder="-" onchange="setGrade('${st.id}', '${curField.k}_r', this.value)" class="w-16 text-center rounded-lg border border-amber-200 bg-amber-50/60 focus:bg-white py-1.5 text-xs font-bold text-amber-800 focus:outline-none" /></td><td class="text-center font-bold text-indigo-700">${finalScore !== null ? finalScore : '-'}</td></tr>`;
-                    }
-                    return `<tr class="hover:bg-slate-50"><td class="text-center text-slate-400">${idx + 1}</td><td class="font-medium text-slate-800">${esc(st.name)}</td><td class="text-center"><input type="number" min="0" max="100" inputmode="numeric" value="${rawVal}" placeholder="-" onchange="setGrade('${st.id}', '${curField.k}', this.value)" class="w-20 text-center rounded-lg border border-slate-200 bg-slate-50 focus:bg-white py-1.5 text-xs font-bold text-slate-800 focus:outline-none" /></td></tr>`;
-                  }).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-      if (state.engNilaiView === 'raport') {
-        const kkm = Number(state.data.settings.kkm ?? 70);
-        return `
-          ${viewToggle}
-          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-3 py-2 flex items-center justify-between text-[11px] text-indigo-800"><span><b>Kriteria:</b> R1–R3 (60%) + ASAS (40%)</span><span class="font-bold px-2 py-0.5 rounded-full bg-white text-indigo-700 border border-indigo-200">KKM: ${kkm}</span></div>
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-            <div class="overflow-x-auto">
-              <table class="w-full compact-table text-left">
-                <thead><tr class="border-b border-slate-200"><th class="sticky-col">Nama Siswa</th><th class="text-center">R1</th><th class="text-center">R2</th><th class="text-center">R3</th><th class="text-center">60%</th><th class="text-center">40%</th><th class="text-center text-indigo-700">NA</th><th class="text-center">Status</th></tr></thead>
-                <tbody class="divide-y divide-slate-100">
-                  ${students.length === 0 ? `<tr><td colspan="8" class="text-center py-6 text-slate-400">Belum ada siswa di kelas ${cls}.</td></tr>` : students.map(st => {
-                    const g = grades[st.id] || {};
-                    const r1 = avgGroup(g, ['t1', 't2', 'b1']), r2 = avgGroup(g, ['t3', 't4', 'b2']), r3 = avgGroup(g, ['t5', 't6', 'b3']);
-                    const rVals = [r1, r2, r3].filter(v => v !== null);
-                    const avg60 = rVals.length ? (rVals.reduce((a, b) => a + b, 0) / rVals.length) : null;
-                    const asasScore = getFinalScore(g, fields.find(x => x.k === 'asas'));
-                    let na = null;
-                    if (avg60 !== null && asasScore !== null) na = (avg60 * 0.6) + (asasScore * 0.4);
-                    else if (avg60 !== null) na = avg60 * 0.6;
-                    else if (asasScore !== null) na = asasScore * 0.4;
-                    const isTuntas = na !== null && na >= kkm;
-                    return `<tr class="hover:bg-slate-50"><td class="sticky-col font-medium text-slate-800 max-w-[130px] truncate">${esc(st.name)}</td><td class="text-center text-slate-600">${r1 !== null ? r1.toFixed(1) : '-'}</td><td class="text-center text-slate-600">${r2 !== null ? r2.toFixed(1) : '-'}</td><td class="text-center text-slate-600">${r3 !== null ? r3.toFixed(1) : '-'}</td><td class="text-center font-medium text-slate-700">${avg60 !== null ? (avg60 * 0.6).toFixed(1) : '-'}</td><td class="text-center font-medium text-slate-700">${asasScore !== null ? (asasScore * 0.4).toFixed(1) : '-'}</td><td class="text-center font-bold text-indigo-700">${na !== null ? na.toFixed(1) : '-'}</td><td class="text-center">${na === null ? `<span class="text-slate-300">-</span>` : isTuntas ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700">Tuntas</span>` : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Remidi</span>`}</td></tr>`;
-                  }).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        `;
-      }
-      return `
-        ${viewToggle}
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead><tr class="border-b border-slate-200"><th class="sticky-col">Nama Siswa</th>${fields.map(f => `<th class="text-center">${f.label}</th>`).join('')}</tr></thead>
-              <tbody class="divide-y divide-slate-100">
-                ${students.length === 0 ? `<tr><td colspan="${fields.length + 1}" class="text-center py-6 text-slate-400">Belum ada siswa di kelas ${cls}.</td></tr>` : students.map(st => {
-                  const g = grades[st.id] || {};
-                  return `<tr class="hover:bg-slate-50"><td class="sticky-col font-medium text-slate-800 max-w-[130px] truncate">${esc(st.name)}</td>${fields.map(f => { const s = getFinalScore(g, f); return `<td class="text-center font-medium ${s !== null ? 'text-slate-800' : 'text-slate-300'}">${s !== null ? s : '-'}</td>`; }).join('')}</tr>`;
-                }).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function exportEngNilaiExcel(mode) {
-      const cls = state.selectedEngClass, s = state.data.settings, students = state.data.engClasses[cls] || [], grades = state.data.engGrades?.[cls] || {}, kkm = Number(s.kkm ?? 70);
-      const fields = [{ k: 't1', label: 'T1', hasRemidi: false }, { k: 't2', label: 'T2', hasRemidi: false }, { k: 't3', label: 'T3', hasRemidi: false }, { k: 't4', label: 'T4', hasRemidi: false }, { k: 't5', label: 'T5', hasRemidi: false }, { k: 't6', label: 'T6', hasRemidi: false }, { k: 'b1', label: 'B1', hasRemidi: true }, { k: 'b2', label: 'B2', hasRemidi: true }, { k: 'b3', label: 'B3', hasRemidi: true }, { k: 'mid', label: 'MID', hasRemidi: true }, { k: 'asas', label: 'ASAS', hasRemidi: true }];
-      const getFinalScore = (g, f) => {
-        if (!g || !f) return null;
-        const raw = g[f.k]; const numRaw = (raw !== '' && raw !== undefined && raw !== null) ? Number(raw) : null;
-        if (!f.hasRemidi) return numRaw;
-        const rem = g[f.k + '_r']; const numRem = (rem !== '' && rem !== undefined && rem !== null) ? Number(rem) : null;
-        if (numRaw !== null && numRem !== null) return Math.max(numRaw, numRem);
-        return numRem !== null ? numRem : numRaw;
-      };
-      const avgGroup = (g, keys) => {
-        const vals = keys.map(k => { const f = fields.find(x => x.k === k); return f ? getFinalScore(g, f) : null; }).filter(v => v !== null);
-        return vals.length ? (vals.reduce((a, b) => a + b, 0) / vals.length) : null;
-      };
-      const title = mode === 'raport' ? `NILAI RAPORT BAHASA INGGRIS - KELAS ${cls}` : `REKAP NILAI BAHASA INGGRIS - KELAS ${cls}`;
-      const colSpan = mode === 'raport' ? 10 : (3 + fields.length);
-      let headerRow = '', bodyRows = '';
-      if (mode === 'raport') {
-        headerRow = `<tr><th>No</th><th>NIS</th><th style="text-align:left;">Nama Siswa</th><th>R1</th><th>R2</th><th>R3</th><th>60%</th><th>40%</th><th style="background:#e0e7ff;">NA</th><th>Status (KKM ${kkm})</th></tr>`;
-        bodyRows = students.map((st, idx) => {
-          const g = grades[st.id] || {};
-          const r1 = avgGroup(g, ['t1', 't2', 'b1']), r2 = avgGroup(g, ['t3', 't4', 'b2']), r3 = avgGroup(g, ['t5', 't6', 'b3']);
-          const rVals = [r1, r2, r3].filter(v => v !== null);
-          const avg60 = rVals.length ? (rVals.reduce((a, b) => a + b, 0) / rVals.length) : null;
-          const asasScore = getFinalScore(g, fields.find(x => x.k === 'asas'));
-          let na = null;
-          if (avg60 !== null && asasScore !== null) na = (avg60 * 0.6) + (asasScore * 0.4);
-          else if (avg60 !== null) na = avg60 * 0.6;
-          else if (asasScore !== null) na = asasScore * 0.4;
-          const status = na === null ? '-' : (na >= kkm ? 'Tuntas' : 'Remidi');
-          const statusStyle = status === 'Tuntas' ? 'color:#047857; background:#d1fae5; font-weight:bold;' : (status === 'Remidi' ? 'color:#be123c; background:#ffe4e6; font-weight:bold;' : '');
-          return `<tr><td style="text-align:center;">${idx + 1}</td><td style="text-align:center; mso-number-format:'\\@';">${esc(st.nis || '')}</td><td>${esc(st.name)}</td><td style="text-align:center;">${r1 !== null ? r1.toFixed(1) : '-'}</td><td style="text-align:center;">${r2 !== null ? r2.toFixed(1) : '-'}</td><td style="text-align:center;">${r3 !== null ? r3.toFixed(1) : '-'}</td><td style="text-align:center;">${avg60 !== null ? (avg60 * 0.6).toFixed(1) : '-'}</td><td style="text-align:center;">${asasScore !== null ? (asasScore * 0.4).toFixed(1) : '-'}</td><td style="text-align:center; font-weight:bold; background:#eef2ff;">${na !== null ? na.toFixed(1) : '-'}</td><td style="text-align:center; ${statusStyle}">${status}</td></tr>`;
-        }).join('');
-      } else {
-        headerRow = `<tr><th>No</th><th>NIS</th><th style="text-align:left;">Nama Siswa</th>${fields.map(f => `<th>${f.label}</th>`).join('')}</tr>`;
-        bodyRows = students.map((st, idx) => {
-          const g = grades[st.id] || {};
-          return `<tr><td style="text-align:center;">${idx + 1}</td><td style="text-align:center; mso-number-format:'\\@';">${esc(st.nis || '')}</td><td>${esc(st.name)}</td>${fields.map(f => { const sc = getFinalScore(g, f); return `<td style="text-align:center;">${sc !== null ? sc : '-'}</td>`; }).join('')}</tr>`;
-        }).join('');
-      }
-      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8" /><style>table{border-collapse:collapse;width:100%;}th,td{border:1px solid #94a3b8;padding:6px 8px;}th{background:#f1f5f9;font-weight:bold;text-align:center;}.title{font-size:14pt;font-weight:bold;text-align:center;border:none;}.subtitle{font-size:10pt;color:#475569;text-align:center;border:none;padding-bottom:10px;}</style></head><body><table><tr><td colspan="${colSpan}" class="title">${esc(title)}</td></tr><tr><td colspan="${colSpan}" class="subtitle">${esc(s.schoolName)} &bull; Guru: ${esc(s.teacherName)} &bull; Tahun Ajaran ${esc(s.academicYear)}</td></tr>${headerRow}${bodyRows}</table></body></html>`;
-      const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `${mode === 'raport' ? 'Nilai_Raport' : 'Rekap_Nilai'}_B_Inggris_${cls}_${todayStr()}.xls`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
-      showToast(`File Excel (.xls) berhasil diunduh`);
-    }
-
     function renderEngSiswa() {
       const cls = state.selectedEngClass, students = state.data.engClasses[cls] || [];
-      return `
-        <div class="flex flex-wrap items-center justify-between gap-2 no-print">
-          <p class="text-xs text-slate-500 font-medium">${students.length} siswa di Kelas ${cls}</p>
-          <div class="flex items-center gap-1.5">
-            <button onclick="openEngImportModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition active:scale-95"><i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i> Import Cepat</button>
-            <button onclick="openEngStudentModal()" class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition active:scale-95"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah</button>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden card-shadow">
-          <div class="overflow-x-auto">
-            <table class="w-full compact-table text-left">
-              <thead><tr class="border-b border-slate-200"><th class="w-10 text-center">No</th><th>NIS</th><th>Nama Lengkap</th><th class="text-center no-print">Aksi</th></tr></thead>
-              <tbody class="divide-y divide-slate-100">
-                ${students.length === 0 ? `<tr><td colspan="4" class="text-center py-6 text-slate-400">Belum ada siswa di kelas ${cls}.</td></tr>` : students.map((st, i) => `
-                  <tr class="hover:bg-slate-50">
-                    <td class="text-center text-slate-400">${i + 1}</td>
-                    <td class="text-slate-500">${esc(st.nis || '-')}</td>
-                    <td class="font-medium text-slate-800">${esc(st.name)}</td>
-                    <td class="text-center no-print"><div class="flex items-center justify-center gap-1"><button onclick="openEngStudentModal('${st.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button onclick="deleteEngStudent('${st.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 hover:text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function openEngStudentModal(id = null) {
-      const cls = state.selectedEngClass, st = id ? (state.data.engClasses[cls] || []).find(x => x.id === id) : null;
-      openModal(st ? `Edit Siswa ${cls}` : `Tambah Siswa ${cls}`, `
-        <form onsubmit="saveEngStudent(event, ${id ? `'${id}'` : 'null'})" class="space-y-3">
-          <div><label class="block text-xs font-medium text-slate-600 mb-1">NIS / No. Absen</label><input id="esNis" type="text" value="${esc(st?.nis || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-          <div><label class="block text-xs font-medium text-slate-600 mb-1">Nama Lengkap *</label><input id="esName" type="text" required value="${esc(st?.name || '')}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Simpan Data</button>
-        </form>
-      `);
-    }
-
-    function saveEngStudent(e, id) {
-      e.preventDefault();
-      const cls = state.selectedEngClass;
-      if (!state.data.engClasses[cls]) state.data.engClasses[cls] = [];
-      const nis = document.getElementById('esNis').value.trim(), name = document.getElementById('esName').value.trim();
-      if (!name) return;
-      if (id) {
-        const st = state.data.engClasses[cls].find(x => x.id === id);
-        if (st) { st.nis = nis; st.name = name; }
-        saveData('Data siswa diperbarui');
-      } else {
-        state.data.engClasses[cls].push({ id: uid('e' + cls.toLowerCase()), nis, name });
-        saveData('Siswa ditambahkan ke kelas ' + cls);
-      }
-      closeModal(); render();
-    }
-
-    function openEngImportModal() {
-      const cls = state.selectedEngClass;
-      openModal(`Import Cepat Siswa Kelas ${cls}`, `
-        <form onsubmit="saveEngImport(event)" class="space-y-3">
-          <p class="text-[11px] text-slate-500">Tempel daftar nama siswa (satu nama per baris):</p>
-          <textarea id="engImportText" rows="6" required placeholder="Ahmad Fauzi&#10;Aisyah Putri&#10;Bagas Pratama" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Import ke Kelas ${cls}</button>
-        </form>
-      `);
-    }
-
-    function saveEngImport(e) {
-      e.preventDefault();
-      const cls = state.selectedEngClass;
-      if (!state.data.engClasses[cls]) state.data.engClasses[cls] = [];
-      const lines = document.getElementById('engImportText').value.split('\n').map(l => l.trim()).filter(Boolean);
-      if (!lines.length) return;
-      lines.forEach((name, idx) => {
-        state.data.engClasses[cls].push({ id: uid('e' + cls.toLowerCase() + idx), nis: String(state.data.engClasses[cls].length + 1).padStart(3, '0'), name });
-      });
-      saveData(`${lines.length} siswa di-import ke ${cls}`); closeModal(); render();
-    }
-
-    function deleteEngStudent(id) {
-      const cls = state.selectedEngClass;
-      state.data.engClasses[cls] = (state.data.engClasses[cls] || []).filter(x => x.id !== id);
-      saveData('Siswa dihapus'); render();
+      return `<div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden"><table class="w-full compact-table text-left"><thead><tr><th class="w-10 text-center">No</th><th>NIS</th><th>Nama Lengkap</th></tr></thead><tbody class="divide-y divide-slate-100">${students.map((st, i) => `<tr><td class="text-center text-slate-400">${i+1}</td><td>${esc(st.nis || '-')}</td><td class="font-medium">${esc(st.name)}</td></tr>`).join('')}</tbody></table></div>`;
     }
 
     function renderPengaturan() {
       const s = state.data.settings;
+      const activeSub = getActiveSubject(state.data);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const gUser = window.googleSyncState?.user;
       return `
-        <div class="space-y-3">
-          <form onsubmit="saveSettings(event)" class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
-            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Profil & Pengaturan Default</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div><label class="block text-[11px] font-medium text-slate-600 mb-1">Nama Sekolah</label><input id="setSchool" type="text" value="${esc(s.schoolName)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[11px] font-medium text-slate-600 mb-1">Nama Guru / Wali Kelas</label><input id="setTeacher" type="text" value="${esc(s.teacherName)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[11px] font-medium text-slate-600 mb-1">Kelas Perwalian</label><input id="setWaliClass" type="text" value="${esc(s.waliClass)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[11px] font-medium text-slate-600 mb-1">Tahun Ajaran</label><input id="setYear" type="text" value="${esc(s.academicYear)}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[11px] font-medium text-slate-600 mb-1">Infaq Default (Rp)</label><input id="setInfaq" type="number" min="0" value="${s.infaqDefault}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[11px] font-medium text-slate-600 mb-1">LKS Smt 1 Default (Rp)</label><input id="setLks1" type="number" min="0" value="${s.lksSmt1Price}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[11px] font-medium text-slate-600 mb-1">LKS Smt 2 Default (Rp)</label><input id="setLks2" type="number" min="0" value="${s.lksSmt2Price}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
-              <div><label class="block text-[11px] font-medium text-slate-600 mb-1">KKM Bahasa Inggris</label><input id="setKkm" type="number" min="0" max="100" value="${s.kkm ?? 70}" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none" /></div>
+        <div class="space-y-3 max-w-4xl mx-auto">
+          <form onsubmit="saveSettings(event)" class="ui-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5"><i data-lucide="sliders" class="w-4 h-4 text-emerald-600"></i> Profil &amp; Tarif</h3>
+              <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">${esc(s.academicYear)}</span>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition active:scale-95">Simpan Pengaturan</button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div><label class="block text-[11px] font-medium text-slate-500 mb-1">Sekolah</label><input id="setSchool" type="text" value="${esc(s.schoolName)}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-medium text-slate-500 mb-1">Guru / Wali Kelas</label><input id="setTeacher" type="text" value="${esc(s.teacherName)}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-medium text-slate-500 mb-1">Kelas Wali</label><input id="setWaliClass" type="text" value="${esc(s.waliClass)}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-medium text-slate-500 mb-1">Tahun Ajaran</label><input id="setYear" type="text" value="${esc(s.academicYear)}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-medium text-slate-500 mb-1">Infaq / bln</label><input id="setInfaq" type="number" min="0" value="${s.infaqDefault}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-medium text-slate-500 mb-1">LKS Smt 1</label><input id="setLks1" type="number" min="0" value="${s.lksSmt1Price}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-medium text-slate-500 mb-1">LKS Smt 2</label><input id="setLks2" type="number" min="0" value="${s.lksSmt2Price}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" /></div>
+              <div><label class="block text-[11px] font-medium text-slate-500 mb-1">KKM</label><input id="setKkm" type="number" min="0" max="100" value="${activeSub?.kkm ?? s.kkm ?? 70}" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" /></div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">Simpan</button>
           </form>
 
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="cloud" class="w-4 h-4 text-indigo-600"></i> Sinkronisasi Online</h3>
-              ${s.gasUrl ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Aktif</span>` : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Belum</span>`}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="ui-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5"><i data-lucide="cloud" class="w-4 h-4 text-indigo-600"></i> Sinkron Google</h3>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full truncate max-w-[150px] ${gUser ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${gUser ? esc(gUser.email) : 'Off'}</span>
+                </div>
+                ${gUser ? `
+                  <div class="flex items-center justify-between gap-2 bg-emerald-50/70 border border-emerald-200/80 rounded-xl px-3 py-2">
+                    <span class="text-xs font-semibold text-emerald-950 truncate">${esc(gUser.email || 'Akun Google')}</span>
+                    <button type="button" onclick="signOutGoogleSync()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 border border-rose-200 text-[11px] font-semibold text-rose-600 shrink-0">Keluar</button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="syncPushGoogleCloud()" class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold"><i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Upload</button>
+                    <button type="button" onclick="syncPullGoogleCloud()" class="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"><i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> Download</button>
+                  </div>
+                ` : `
+                  <button type="button" onclick="signInWithGoogleSync()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5"><i data-lucide="log-in" class="w-4 h-4"></i> Sign in with Google</button>
+                `}
+              </div>
+              <div class="space-y-1.5 pt-1 border-t border-slate-100">
+                <div class="flex flex-col sm:flex-row gap-1.5">
+                  <input id="setFirebaseCfg" type="text" value="${esc(s.firebaseConfig || '')}" placeholder="Firebase Config JSON" class="flex-1 min-w-0 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs" />
+                  <button type="button" onclick="saveFirebaseConfig()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shrink-0 whitespace-nowrap">Simpan</button>
+                </div>
+                ${s.lastSyncAt ? `<p class="text-[10px] text-slate-400">Sync: ${esc(s.lastSyncAt)}</p>` : ''}
+              </div>
             </div>
-            <div>
-              <label class="block text-[11px] font-medium text-slate-600 mb-1">URL Apps Script</label>
-              <div class="space-y-2">
-                <input id="setGasUrl" type="url" value="${esc(s.gasUrl || '')}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full min-w-0 rounded-xl border border-slate-200 px-3 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+
+            <div class="ui-card rounded-2xl p-4 flex flex-col justify-between space-y-3">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5"><i data-lucide="smartphone" class="w-4 h-4 text-emerald-600"></i> PWA &amp; Data</h3>
+                  <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${isStandalone ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${isStandalone ? 'Terinstal' : esc(pwaStatusText)}</span>
+                </div>
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" onclick="saveGasUrl()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition active:scale-95">Simpan URL</button>
-                  <button type="button" onclick="testGasConnection()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition active:scale-95">Tes Koneksi</button>
+                  <button type="button" onclick="triggerInstallPWA()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold"><i data-lucide="download-cloud" class="w-3.5 h-3.5"></i> Install App</button>
+                  <button type="button" onclick="copyHtmlSource()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin HTML</button>
+                  <button type="button" onclick="exportJSON()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold"><i data-lucide="download" class="w-3.5 h-3.5"></i> Backup JSON</button>
+                  <button type="button" onclick="document.getElementById('jsonFileInput').click()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Restore JSON</button>
                 </div>
               </div>
-              ${s.lastSyncAt ? `<p class="text-[10px] text-slate-400 mt-1.5">Terakhir: <b>${esc(s.lastSyncAt)}</b></p>` : `<p class="text-[10px] text-slate-400 mt-1.5">Tempel link <b>/exec</b> dari Apps Script.</p>`}
+              <button type="button" onclick="resetAllData()" class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Reset Data</button>
             </div>
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button type="button" onclick="syncPushToGAS()" class="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition active:scale-95"><i data-lucide="cloud-upload" class="w-4 h-4 shrink-0"></i> <span>Upload</span></button>
-              <button type="button" onclick="syncPullFromGAS()" class="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition active:scale-95"><i data-lucide="cloud-download" class="w-4 h-4 shrink-0"></i> <span>Download</span></button>
-            </div>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm space-y-2.5">
-            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Backup & Restore Data</h3>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="exportJSON()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition active:scale-95"><i data-lucide="download" class="w-4 h-4"></i> Backup JSON</button>
-              <button onclick="document.getElementById('jsonFileInput').click()" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold transition active:scale-95"><i data-lucide="upload" class="w-4 h-4"></i> Restore JSON</button>
-            </div>
-            <button onclick="resetAllData()" class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">Reset Semua Data ke Awal</button>
           </div>
         </div>
       `;
@@ -1924,6 +1331,7 @@
 
     function saveSettings(e) {
       e.preventDefault();
+      const kkmVal = Math.max(0, Math.min(100, Number(document.getElementById('setKkm').value || 70)));
       state.data.settings = {
         ...state.data.settings,
         schoolName: document.getElementById('setSchool').value.trim() || 'MI Islamiyah Subah',
@@ -1933,71 +1341,33 @@
         infaqDefault: Number(document.getElementById('setInfaq').value || 25000),
         lksSmt1Price: Number(document.getElementById('setLks1').value || 132000),
         lksSmt2Price: Number(document.getElementById('setLks2').value || 132000),
-        kkm: Number(document.getElementById('setKkm').value || 70)
+        kkm: kkmVal
       };
+      const activeSub = getActiveSubject(state.data);
+      if (activeSub) activeSub.kkm = kkmVal;
+      migrateWaliStudentsWithEngClass(state.data);
+      initDynamicManifest();
       saveData('Pengaturan berhasil disimpan'); render();
     }
 
-    function saveGasUrl() {
-      const url = (document.getElementById('setGasUrl')?.value || '').trim();
-      state.data.settings.gasUrl = url;
-      saveData(url ? 'URL Apps Script disimpan' : 'URL Apps Script dikosongkan'); render();
-    }
-
-    async function testGasConnection() {
-      const url = (document.getElementById('setGasUrl')?.value || state.data.settings.gasUrl || '').trim();
-      if (!url) return showToast('Isi URL Apps Script terlebih dahulu!', true);
-      showToast('Mengetes koneksi...');
-      try {
-        const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(`${url}${sep}action=ping`, { method: 'GET' });
-        const json = await res.json();
-        if (json.status === 'ok') {
-          showToast(json.updatedAt ? `Terhubung! (${json.updatedAt})` : 'Terhubung ke Apps Script!');
-        } else {
-          showToast('Gagal: ' + (json.message || 'Respon tidak valid'), true);
+    function saveFirebaseConfig() {
+      const raw = (document.getElementById('setFirebaseCfg')?.value || '').trim();
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed.apiKey || !parsed.projectId) return showToast('JSON harus punya apiKey & projectId!', true);
+        } catch (err) {
+          return showToast('Format Firebase Config JSON tidak valid!', true);
         }
-      } catch (err) {
-        showToast('Tidak dapat terhubung. Cek URL /exec & akses Anyone.', true);
       }
-    }
-
-    async function syncPushToGAS() {
-      const url = (state.data.settings.gasUrl || document.getElementById('setGasUrl')?.value || '').trim();
-      if (!url) return showToast('Isi URL Apps Script terlebih dahulu!', true);
-      state.data.settings.gasUrl = url;
-      showToast('Mengupload data...');
-      try {
-        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(state.data) });
-        const json = await res.json();
-        if (json.status === 'ok') {
-          state.data.settings.lastSyncAt = json.updatedAt || new Date().toLocaleString('id-ID');
-          saveData('Berhasil upload ke Cloud!'); render();
-        } else showToast('Gagal: ' + (json.message || 'Error'), true);
-      } catch (err) {
-        showToast('Gagal terhubung ke Apps Script.', true);
-      }
-    }
-
-    async function syncPullFromGAS() {
-      const url = (state.data.settings.gasUrl || document.getElementById('setGasUrl')?.value || '').trim();
-      if (!url) return showToast('Isi URL Apps Script terlebih dahulu!', true);
-      state.data.settings.gasUrl = url;
-      showToast('Mengambil data...');
-      try {
-        const res = await fetch(url, { method: 'GET' });
-        const json = await res.json();
-        if (json.status === 'ok' && json.data) {
-          const def = createDefaultData();
-          state.data = { ...def, ...json.data, settings: { ...def.settings, ...(json.data.settings || {}), gasUrl: url, lastSyncAt: new Date().toLocaleString('id-ID') } };
-          saveData('Berhasil download dari Cloud!'); render();
-        } else showToast('Data di Cloud masih kosong.', true);
-      } catch (err) {
-        showToast('Gagal terhubung ke Apps Script.', true);
-      }
+      state.data.settings.firebaseConfig = raw;
+      saveData(raw ? 'Firebase Config disimpan' : 'Firebase Config dikosongkan');
+      if (typeof window.initGoogleAuthSync === 'function') window.initGoogleAuthSync();
+      render();
     }
 
     function exportJSON() {
+      syncActiveSubjectMirror(state.data);
       const blob = new Blob([JSON.stringify(state.data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a'); a.href = url; a.download = `backup_sim_kelas_${todayStr()}.json`; a.click(); URL.revokeObjectURL(url);
@@ -2011,41 +1381,38 @@
       reader.onload = (ev) => {
         try {
           const parsed = JSON.parse(ev.target.result);
-          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
-          state.data = { ...createDefaultData(), ...parsed };
+          const restored = { ...createDefaultData(), ...parsed };
+          syncActiveSubjectMirror(restored);
+          state.data = migrateWaliStudentsWithEngClass(restored);
           saveData('Data berhasil di-restore'); render();
-        } catch (err) {
-          showToast('File JSON tidak valid!', true);
-        }
+        } catch (err) { showToast('File JSON tidak valid!', true); }
       };
       reader.readAsText(file); e.target.value = '';
     }
 
     function resetAllData() {
-      openModal('Reset & Kosongkan Semua Data?', `
-        <div class="space-y-3">
-          <p class="text-xs text-slate-600">Semua data siswa, pembayaran infaq/LKS, absensi, nilai, judul bab, dan jurnal akan dikosongkan. Pengaturan sekolah &amp; guru tetap tersimpan.</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="closeModal()" class="py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button>
-            <button onclick="confirmResetData()" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold">Ya, Kosongkan</button>
-          </div>
-        </div>
-      `);
+      openModal('Reset & Kosongkan Semua Data?', `<div class="space-y-3"><p class="text-xs text-slate-600">Semua data siswa, pembayaran, absensi, nilai, dan jurnal akan dikosongkan.</p><div class="grid grid-cols-2 gap-2"><button type="button" onclick="closeModal()" class="py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Batal</button><button type="button" onclick="confirmResetData()" class="py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Ya, Kosongkan</button></div></div>`);
     }
 
     function confirmResetData() {
       const currentSettings = state.data.settings || createDefaultData().settings;
-      const emptyEngClasses = {};
-      getEngClassList().forEach(c => { emptyEngClasses[c] = []; });
-      state.data = { settings: currentSettings, waliStudents: [], engClasses: emptyEngClasses, engAttendance: {}, engGrades: {}, engBabTitles: {}, engJournals: {}, treasurerDeposits: [] };
+      const classKeys = getEngClassList();
+      const subjects = {};
+      Object.values(state.data.subjects || {}).forEach((sb) => {
+        const emptyClasses = {};
+        classKeys.forEach((c) => { emptyClasses[c] = []; });
+        subjects[sb.id] = { id: sb.id, name: sb.name, kkm: sb.kkm ?? 70, classes: emptyClasses, attendance: {}, grades: {}, babTitles: {}, journals: {} };
+      });
+      const activeSubjectId = state.data.activeSubjectId && subjects[state.data.activeSubjectId] ? state.data.activeSubjectId : Object.keys(subjects)[0];
+      state.data = { settings: currentSettings, waliStudents: [], activeSubjectId, subjects, engClasses: subjects[activeSubjectId]?.classes || {}, engAttendance: {}, engGrades: {}, engBabTitles: {}, engJournals: {}, treasurerDeposits: [] };
       saveData('Semua data berhasil dikosongkan'); closeModal(); render();
     }
 
-    window.addEventListener('DOMContentLoaded', () => { render(); });
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; pwaStatusText = 'Siap'; updateInstallButtonUI(); });
+    window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; pwaStatusText = 'Terinstal'; updateInstallButtonUI(); showToast('Aplikasi berhasil diinstal'); });
+    window.addEventListener('DOMContentLoaded', () => { initDynamicManifest(); if (typeof window.initGoogleAuthSync === 'function') window.initGoogleAuthSync(); render(); });
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW gagal:', err));
-      });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
     }
   </script>
 </body>
